@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 1–2 英文練習</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#fff8e6;color:#222}
+header{background:#f7b500;color:#fff;padding:12px 16px;font-size:18px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+main{max-width:720px;margin:auto;padding:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;justify-content:center}
+button{font:inherit;border:2px solid #e3a600;background:#fff;color:#222;border-radius:12px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button.on{background:#f7b500;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card,.q{background:#fff;border-radius:16px;padding:12px;text-align:center;border:2px solid #f3dc9a}
+.pic{display:block;margin:4px auto;height:100px;max-width:100%}.q>.pic{height:150px}
+.L{font-size:30px;font-weight:800;color:#1b4fb0}.w,.word{font-size:21px;font-weight:700}.s{color:#666;font-size:14px;margin:3px 0}
+.ex{font-size:15px;margin:6px 0 2px}.big{font-size:30px;font-weight:800;margin:8px 0}
+.stars{font-size:28px;color:#f2a900;letter-spacing:4px;line-height:1.5;margin:8px auto;max-width:200px;word-break:break-all}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.opts button{font-size:20px;min-height:60px}.opts .pic{height:76px}
+button.ok{background:#2e9e4f;border-color:#2e9e4f;color:#fff}button.no{background:#d9463b;border-color:#d9463b;color:#fff}
+button.sel{background:#1b4fb0;border-color:#1b4fb0;color:#fff}.fb{min-height:26px;margin:10px 0;font-weight:700}
+.tile{font-size:24px;min-width:46px}.menu button{width:100%;display:flex;justify-content:space-between;text-align:left;gap:8px;font-size:18px;margin-bottom:8px;padding:13px}
+</style></head><body><header><span id="ttl"></span><span id="tot"></span></header><main>
+<div class="row" id="who"></div><div class="row"><button id="ac">🔊 美式</button></div><div id="v"></div></main>
+<script>
+// word|中文|KK|例句|例句中文   (picture code after @)
+const RAW={
+1:['字母 Alphabet',`apple|蘋果|ˋæpl̩|I eat an apple.|我吃一顆蘋果。@A 🍎
+bird|鳥|bɝd|A bird can fly.|鳥會飛。@B 🐦
+cat|貓|kæt|The cat is sleeping.|貓在睡覺。@C 🐱
+dog|狗|dɔg|My dog can run.|我的狗會跑。@D 🐶
+elephant|大象|ˋɛləfənt|The elephant is big.|大象很大。@E 🐘
+fan|扇子|fæn|I have a fan.|我有一把扇子。@F fan
+gorilla|大猩猩|gəˋrɪlə|The gorilla is strong.|大猩猩很強壯。@G 🦍
+horse|馬|hɔrs|I ride a horse.|我騎馬。@H 🐴
+insect|昆蟲|ˋɪnsɛkt|A bee is an insect.|蜜蜂是昆蟲。@I 🐝
+jet|噴射機|dʒɛt|The jet is fast.|噴射機很快。@J ✈️
+kangaroo|袋鼠|ˌkæŋgəˋru|A kangaroo can jump.|袋鼠會跳。@K 🦘
+lion|獅子|ˋlaɪən|The lion is loud.|獅子很大聲。@L 🦁
+monkey|猴子|ˋmʌŋkɪ|The monkey likes bananas.|猴子喜歡香蕉。@M 🐒
+notebook|筆記本|ˋnotˌbʊk|This is my notebook.|這是我的筆記本。@N 📓
+octopus|章魚|ˋɑktəpəs|An octopus has eight arms.|章魚有八隻手臂。@O 🐙
+pencil|鉛筆|ˋpɛnsl̩|I write with a pencil.|我用鉛筆寫字。@P ✏️
+question|問題|ˋkwɛstʃən|I have a question.|我有一個問題。@Q ❓
+rabbit|兔子|ˋræbɪt|The rabbit is white.|兔子是白色的。@R 🐰
+sun|太陽|sʌn|The sun is hot.|太陽很熱。@S ☀️
+telephone|電話|ˋtɛləˌfon|Answer the telephone.|接電話。@T ☎️
+umbrella|雨傘|ʌmˋbrɛlə|Take an umbrella.|帶一把雨傘。@U ☂️
+violin|小提琴|ˌvaɪəˋlɪn|She plays the violin.|她拉小提琴。@V 🎻
+watch|手錶|wɑtʃ|My watch is new.|我的手錶是新的。@W ⌚
+fox|狐狸|fɑks|The fox is orange.|狐狸是橘色的。@X 🦊
+yo-yo|溜溜球|ˋjoˌjo|I play with a yo-yo.|我玩溜溜球。@Y 🪀
+zebra|斑馬|ˋzibrə|A zebra has stripes.|斑馬有條紋。@Z 🦓`],
+2:['數字 Numbers',`zero|零|ˋzɪro|Three, two, one, zero!|三、二、一、零！@0
+one|一|wʌn|I have one nose.|我有一個鼻子。@1
+two|二|tu|I have two eyes.|我有兩隻眼睛。@2
+three|三|θri|I see three cats.|我看到三隻貓。@3
+four|四|for|A dog has four legs.|狗有四條腿。@4
+five|五|faɪv|I have five fingers.|我有五根手指。@5
+six|六|sɪks|An insect has six legs.|昆蟲有六隻腳。@6
+seven|七|ˋsɛvən|A week has seven days.|一星期有七天。@7
+eight|八|et|I am eight years old.|我八歲。@8
+nine|九|naɪn|I go to bed at nine.|我九點睡覺。@9
+ten|十|tɛn|I have ten toes.|我有十根腳趾。@10
+eleven|十一|ɪˋlɛvən|A soccer team has eleven players.|足球隊有十一人。@11
+twelve|十二|twɛlv|A year has twelve months.|一年有十二個月。@12
+thirteen|十三|θɝˋtin|My brother is thirteen.|我哥哥十三歲。@13
+fourteen|十四|forˋtin|I have fourteen books.|我有十四本書。@14
+fifteen|十五|fɪfˋtin|Wait fifteen minutes.|等十五分鐘。@15
+sixteen|十六|sɪksˋtin|There are sixteen chairs.|有十六張椅子。@16
+seventeen|十七|ˌsɛvənˋtin|She is seventeen.|她十七歲。@17
+eighteen|十八|eˋtin|Take bus number eighteen.|搭十八號公車。@18
+nineteen|十九|naɪnˋtin|I count nineteen stars.|我數到十九顆星星。@19
+twenty|二十|ˋtwɛntɪ|I have twenty crayons.|我有二十枝蠟筆。@20
+twenty-one|二十一|ˌtwɛntɪˋwʌn|He is twenty-one.|他二十一歲。@21
+thirty|三十|ˋθɝtɪ|June has thirty days.|六月有三十天。@30
+forty|四十|ˋfɔrtɪ|The class is forty minutes.|一節課四十分鐘。@40
+fifty|五十|ˋfɪftɪ|It is fifty dollars.|這個五十元。@50
+sixty|六十|ˋsɪkstɪ|A minute has sixty seconds.|一分鐘有六十秒。@60
+seventy|七十|ˋsɛvəntɪ|My grandma is seventy.|我奶奶七十歲。@70
+eighty|八十|ˋetɪ|My grandpa is eighty.|我爺爺八十歲。@80
+ninety|九十|ˋnaɪntɪ|He got ninety points.|他得九十分。@90
+one hundred|一百|wʌn ˋhʌndrəd|I can count to one hundred.|我可以數到一百。@100`],
+3:['序數 Ordinals',`first|第一|fɝst|I am first in line.|我排第一個。@1
+second|第二|ˋsɛkənd|She is second in the race.|她賽跑第二名。@2
+third|第三|θɝd|This is my third cookie.|這是我的第三塊餅乾。@3
+fourth|第四|forθ|I am in the fourth grade.|我四年級。@4
+fifth|第五|fɪfθ|Today is May fifth.|今天是五月五日。@5
+sixth|第六|sɪksθ|He sits in the sixth seat.|他坐第六個位子。@6
+seventh|第七|ˋsɛvənθ|Saturday is the seventh day.|星期六是第七天。@7
+eighth|第八|etθ|August is the eighth month.|八月是第八個月。@8
+ninth|第九|naɪnθ|We live on the ninth floor.|我們住九樓。@9
+tenth|第十|tɛnθ|It is her tenth birthday.|今天是她十歲生日。@10`],
+4:['日曆 Calendar',`January|一月|ˋdʒænjʊˌɛrɪ|January is the first month.|一月是第一個月。@1 🎆
+February|二月|ˋfɛbrʊˌɛrɪ|February is short.|二月很短。@2 💝
+March|三月|mɑrtʃ|Flowers grow in March.|花在三月生長。@3 🌷
+April|四月|ˋeprəl|It rains in April.|四月會下雨。@4 🌧️
+May|五月|me|Mother's Day is in May.|母親節在五月。@5 💐
+June|六月|dʒun|School ends in June.|學校六月放假。@6 🎓
+July|七月|dʒuˋlaɪ|July is very hot.|七月很熱。@7 🍉
+August|八月|ˋɔgəst|We swim in August.|我們八月游泳。@8 🏖️
+September|九月|sɛpˋtɛmbɚ|School starts in September.|九月開學。@9 🎒
+October|十月|ɑkˋtobɚ|Halloween is in October.|萬聖節在十月。@10 🎃
+November|十一月|noˋvɛmbɚ|November is cool.|十一月很涼爽。@11 🍂
+December|十二月|dɪˋsɛmbɚ|Christmas is in December.|聖誕節在十二月。@12 🎄
+Sunday|星期日|ˋsʌnde|I rest on Sunday.|我星期日休息。@d0
+Monday|星期一|ˋmʌnde|Today is Monday.|今天是星期一。@d1
+Tuesday|星期二|ˋtjuzde|I swim on Tuesday.|我星期二游泳。@d2
+Wednesday|星期三|ˋwɛnzde|We meet on Wednesday.|我們星期三見面。@d3
+Thursday|星期四|ˋθɝzde|I have art on Thursday.|我星期四有美術課。@d4
+Friday|星期五|ˋfraɪde|I love Friday.|我喜歡星期五。@d5
+Saturday|星期六|ˋsætɚde|We play on Saturday.|我們星期六玩。@d6
+spring|春天|sprɪŋ|Flowers bloom in spring.|春天花開。@🌸
+summer|夏天|ˋsʌmɚ|I swim in summer.|我夏天游泳。@🏖️
+fall|秋天|fɔl|Leaves turn red in fall.|秋天葉子變紅。@🍁
+winter|冬天|ˋwɪntɚ|It is cold in winter.|冬天很冷。@⛄`],
+5:['時間 Time',`one o'clock|一點|wʌn əˋklɑk|It's one o'clock.|現在一點。@t1:00
+one fifteen|一點十五分|wʌn fɪfˋtin|It's one fifteen.|現在一點十五分。@t1:15
+one thirty|一點半|wʌn ˋθɝtɪ|It's one thirty.|現在一點半。@t1:30
+one forty-five|一點四十五分|wʌn ˌfɔrtɪˋfaɪv|It's one forty-five.|現在一點四十五分。@t1:45
+two o'clock|兩點|tu əˋklɑk|It's two o'clock.|現在兩點。@t2:00
+twelve ten|十二點十分|twɛlv tɛn|It's twelve ten.|現在十二點十分。@t12:10
+five fifty-five|五點五十五分|faɪv ˌfɪftɪˋfaɪv|It's five fifty-five.|現在五點五十五分。@t5:55
+morning|早上|ˋmɔrnɪŋ|I get up in the morning.|我早上起床。@🌅
+afternoon|下午|ˌæftɚˋnun|I play in the afternoon.|我下午玩。@🌤️
+evening|傍晚|ˋivnɪŋ|We eat in the evening.|我們傍晚吃飯。@🌇
+noon|中午|nun|We have lunch at noon.|我們中午吃午餐。@n12
+midnight|半夜十二點|ˋmɪdˌnaɪt|The clock rings at midnight.|時鐘在半夜十二點響。@m12
+day|白天|de|The sun shines in the day.|太陽白天照耀。@☀️
+night|晚上|naɪt|I sleep at night.|我晚上睡覺。@🌙`],
+6:['形狀與顏色 Shapes and Colors',`circle|圓形|ˋsɝkl̩|Draw a circle.|畫一個圓。@s:circle
+square|正方形|skwɛr|The box is a square.|盒子是正方形。@s:square
+triangle|三角形|ˋtraɪˌæŋgl̩|A triangle has three sides.|三角形有三個邊。@s:tri
+rectangle|長方形|ˋrɛkˌtæŋgl̩|The door is a rectangle.|門是長方形。@s:rect
+oval|橢圓形|ˋovl̩|An egg looks like an oval.|蛋像橢圓形。@s:oval
+diamond|菱形|ˋdaɪəmənd|The kite is a diamond.|風箏是菱形。@s:dia
+heart|愛心|hɑrt|I draw a heart.|我畫一個愛心。@s:heart
+star|星形|stɑr|I see a star.|我看到一顆星星。@s:star
+red|紅色|rɛd|The apple is red.|蘋果是紅色的。@c:#e32222
+orange|橘色|ˋɔrɪndʒ|The carrot is orange.|紅蘿蔔是橘色的。@c:#f58a00
+yellow|黃色|ˋjɛlo|The banana is yellow.|香蕉是黃色的。@c:#ffdd00
+green|綠色|grin|The grass is green.|草是綠色的。@c:#2e9e3f
+blue|藍色|blu|The sky is blue.|天空是藍色的。@c:#1e66d0
+purple|紫色|ˋpɝpl̩|I like purple grapes.|我喜歡紫色葡萄。@c:#7b2fa8
+pink|粉紅色|pɪŋk|Her dress is pink.|她的洋裝是粉紅色。@c:#ff94c2
+brown|咖啡色|braʊn|The bear is brown.|熊是咖啡色的。@c:#7a4a21
+white|白色|hwaɪt|Snow is white.|雪是白色的。@c:#ffffff
+black|黑色|blæk|My shoes are black.|我的鞋子是黑色的。@c:#111111`],
+7:['相反詞 Opposites',`empty|空的|ˋɛmptɪ|The glass is empty.|杯子是空的。@cup0
+full|滿的|fʊl|The glass is full.|杯子是滿的。@cup1
+round|圓的|raʊnd|The ball is round.|球是圓的。@s:circle
+square|方的|skwɛr|The table is square.|桌子是方的。@s:square
+cold|冷的|kold|The ice is cold.|冰是冷的。@🧊
+hot|熱的|hɑt|The soup is hot.|湯很熱。@🔥
+new|新的|nju|I have new shoes.|我有新鞋子。@👟✨
+old|舊的；老的|old|This is an old book.|這是一本舊書。@📜
+short|短的|ʃɔrt|My pencil is short.|我的鉛筆很短。@ln:short
+long|長的|lɔŋ|The snake is long.|蛇很長。@ln:long
+light|輕的|laɪt|A feather is light.|羽毛很輕。@🪶
+heavy|重的|ˋhɛvɪ|The rock is heavy.|石頭很重。@🏋️
+big|大的|bɪg|An elephant is big.|大象很大。@sz:big
+little|小的|ˋlɪtl̩|The ant is little.|螞蟻很小。@sz:little
+soft|軟的|sɔft|The pillow is soft.|枕頭很軟。@☁️
+hard|硬的|hɑrd|The rock is hard.|石頭很硬。@🪨
+dirty|髒的|ˋdɝtɪ|My socks are dirty.|我的襪子很髒。@sh:dirty
+clean|乾淨的|klin|My hands are clean.|我的手很乾淨。@sh:clean
+wet|濕的|wɛt|My hair is wet.|我的頭髮是濕的。@sh:wet
+dry|乾的|draɪ|The towel is dry.|毛巾是乾的。@sh:dry`],
+8:['更多相反詞 More Opposites',`neat|整齊的|nit|My desk is neat.|我的書桌很整齊。@stack:1
+messy|凌亂的|ˋmɛsɪ|My room is messy.|我的房間很亂。@stack:0
+sweet|甜的|swit|Candy is sweet.|糖果是甜的。@🍭
+sour|酸的|ˋsaʊr|A lemon is sour.|檸檬是酸的。@🍋
+thick|厚的；粗的|θɪk|The book is thick.|這本書很厚。@th:thick
+thin|薄的；細的|θɪn|The paper is thin.|紙很薄。@th:thin
+loud|大聲的|laʊd|The drum is loud.|鼓聲很大。@📢
+quiet|安靜的|ˋkwaɪət|The library is quiet.|圖書館很安靜。@🤫
+dark|暗的|dɑrk|The room is dark.|房間很暗。@lamp:0
+light|亮的|laɪt|The room is light.|房間很亮。@lamp:1
+wide|寬的|waɪd|The road is wide.|馬路很寬。@wd:wide
+narrow|窄的|ˋnæro|The path is narrow.|小路很窄。@wd:narrow
+high|高的|haɪ|The kite is high.|風箏飛得很高。@hl:high
+low|低的|lo|The chair is low.|椅子很低。@hl:low
+fast|快的|fæst|The car is fast.|車子很快。@🏎️
+slow|慢的|slo|A turtle is slow.|烏龜很慢。@🐢
+cheap|便宜的|tʃip|This pen is cheap.|這枝筆很便宜。@pr:$1
+expensive|貴的|ɪkˋspɛnsɪv|The watch is expensive.|這支錶很貴。@pr:$500`],
+9:['介系詞 Prepositions',`in|在…裡面|ɪn|The ball is in the box.|球在盒子裡。@p:in
+out of|從…出來|aʊt ɑv|The ball is out of the box.|球從盒子出來了。@p:out
+to the left of|在…左邊|tu ðə lɛft ɑv|The ball is to the left of the box.|球在盒子左邊。@p:left
+to the right of|在…右邊|tu ðə raɪt ɑv|The ball is to the right of the box.|球在盒子右邊。@p:right
+in front of|在…前面|ɪn frʌnt ɑv|The ball is in front of the box.|球在盒子前面。@p:front
+behind|在…後面|bɪˋhaɪnd|The ball is behind the box.|球在盒子後面。@p:behind
+by|在…旁邊（附近）|baɪ|The ball is by the box.|球在盒子旁邊。@p:by
+across from|在…對面|əˋkrɔs frɑm|I sit across from Amy.|我坐在 Amy 對面。@p:across
+between|在…中間|bɪˋtwin|The ball is between the boxes.|球在兩個盒子中間。@p:between
+next to|緊鄰…旁|nɛkst tu|The ball is next to the box.|球緊靠在盒子旁。@p:next
+under|在…下面|ˋʌndɚ|The ball is under the table.|球在桌子下面。@p:under
+on|在…上面|ɑn|The ball is on the box.|球在盒子上面。@p:on
+going up|往上|ˋgoɪŋ ʌp|He is going up the stairs.|他正在上樓梯。@p:up
+going down|往下|ˋgoɪŋ daʊn|He is going down the slide.|他正溜下滑梯。@p:down`]};
+Object.assign(RAW,{
+10:['身體部位 Parts of the Body',`head|頭|hɛd|Point to your head.|指你的頭。@b:head
+hair|頭髮|hɛr|Point to your hair.|指你的頭髮。@b:hair
+face|臉|fes|Point to your face.|指你的臉。@b:face
+ear|耳朵|ɪr|Point to your ear.|指你的耳朵。@b:ear
+eye|眼睛|aɪ|Point to your eye.|指你的眼睛。@b:eye
+nose|鼻子|noz|Point to your nose.|指你的鼻子。@b:nose
+mouth|嘴巴|maʊθ|Point to your mouth.|指你的嘴巴。@b:mouth
+chin|下巴|tʃɪn|Point to your chin.|指你的下巴。@b:chin
+neck|脖子|nɛk|Point to your neck.|指你的脖子。@b:neck
+shoulder|肩膀|ˋʃoldɚ|Point to your shoulder.|指你的肩膀。@b:shoulder
+arm|手臂|ɑrm|Point to your arm.|指你的手臂。@b:arm
+elbow|手肘|ˋɛlbo|Point to your elbow.|指你的手肘。@b:elbow
+hand|手|hænd|Point to your hand.|指你的手。@b:hand
+finger|手指|ˋfɪŋgɚ|Point to your finger.|指你的手指。@b:finger
+chest|胸部|tʃɛst|Point to your chest.|指你的胸部。@b:chest
+back|背部|bæk|Point to your back.|指你的背。@b:back
+leg|腿|lɛg|Point to your leg.|指你的腿。@b:leg
+knee|膝蓋|ni|Point to your knee.|指你的膝蓋。@b:knee
+foot|腳掌|fʊt|Point to your foot.|指你的腳。@b:foot
+toe|腳趾|to|Point to your toe.|指你的腳趾。@b:toe`],
+11:['外貌描述 Descriptions',`red hair|紅頭髮|rɛd hɛr|He has red hair.|他有一頭紅髮。@h:#d9461f
+brown hair|棕色頭髮|braʊn hɛr|She has brown hair.|她有棕色頭髮。@h:#7a4a21
+black hair|黑頭髮|blæk hɛr|She has black hair.|她有黑頭髮。@h:#111111
+blond hair|金髮|blɑnd hɛr|He has blond hair.|他有一頭金髮。@h:#f7d44c
+gray hair|灰白頭髮|gre hɛr|She has gray hair.|她有灰白頭髮。@h:#b5b5b5
+curly hair|捲髮|ˋkɝlɪ hɛr|She has curly hair.|她有一頭捲髮。@h:curly
+straight hair|直髮|stret hɛr|She has straight hair.|她有一頭直髮。@h:straight
+brown eyes|棕色眼睛|braʊn aɪz|I have brown eyes.|我有棕色眼睛。@ey:#8a4b12
+black eyes|黑眼睛|blæk aɪz|He has black eyes.|他有黑眼睛。@ey:#111111
+blue eyes|藍眼睛|blu aɪz|She has blue eyes.|她有藍眼睛。@ey:#2b7fd6
+green eyes|綠眼睛|grin aɪz|The cat has green eyes.|那隻貓有綠眼睛。@ey:#2e9e3f
+pretty|漂亮的|ˋprɪtɪ|The flower is pretty.|花很漂亮。@👸
+cute|可愛的|kjut|The baby is cute.|寶寶很可愛。@🐣
+ugly|醜的（形容人不禮貌）|ˋʌglɪ|The monster is ugly.|怪獸很醜。@👹
+fat|胖的（形容人不禮貌）|fæt|The monster is fat.|怪獸很胖。@fg:fat
+thin|瘦的|θɪn|The monster is thin.|怪獸很瘦。@fg:thin
+young|年輕的|jʌŋ|The boy is young.|男孩年紀小。@👶
+old|年老的|old|My grandpa is old.|我爺爺年紀大。@👴
+tall|高的|tɔl|My dad is tall.|我爸爸很高。@fg:tall
+short|矮的|ʃɔrt|The little boy is short.|小男孩很矮。@fg:short`],
+12:['身體動作 Body Verbs',`wash my face|洗臉|wɑʃ maɪ fes|I wash my face.|我洗臉。@🧼🙂
+take a bath|泡澡|tek ə bæθ|I take a bath at night.|我晚上泡澡。@🛀
+brush my teeth|刷牙|brʌʃ maɪ tiθ|I brush my teeth.|我刷牙。@🪥🦷
+comb my hair|梳頭髮|kom maɪ hɛr|I comb my hair.|我梳頭髮。@comb
+sneeze|打噴嚏|sniz|I sneeze a lot.|我一直打噴嚏。@🤧
+blow my nose|擤鼻涕|blo maɪ noz|I blow my nose.|我擤鼻涕。@👃🧻
+cry|哭|kraɪ|Babies cry.|寶寶會哭。@😭
+chew|嚼|tʃu|I chew my food.|我嚼食物。@😬🍎
+yawn|打呵欠|jɔn|I yawn in the morning.|我早上打呵欠。@🥱
+sleep|睡覺|slip|I sleep in my bed.|我在床上睡覺。@🛌
+scratch my back|抓背|skrætʃ maɪ bæk|I scratch my back.|我抓背。@b:back:✋
+stretch my arms|伸展手臂|strɛtʃ maɪ ɑrmz|I stretch my arms.|我伸展手臂。@🙆
+clap my hands|拍手|klæp maɪ hændz|I clap my hands.|我拍手。@👏
+snap my fingers|彈手指|snæp maɪ ˋfɪŋgɚz|I snap my fingers.|我彈手指。@🫰🎵
+bend my knees|彎膝蓋|bɛnd maɪ niz|I bend my knees.|我彎膝蓋。@🧎
+stamp my feet|跺腳|stæmp maɪ fit|I stamp my feet.|我跺腳。@🦶💥
+wiggle my toes|扭動腳趾|ˋwɪgl̩ maɪ toz|I wiggle my toes.|我扭動腳趾。@🦶〰️
+wink|眨一隻眼|wɪŋk|I wink at Mom.|我對媽媽眨眼。@😉
+smile|微笑|smaɪl|I smile at my friend.|我對朋友微笑。@🙂
+laugh|大笑|læf|We laugh together.|我們一起大笑。@😆`],
+13:['疾病 Illnesses',`insect bite|蚊蟲叮咬|ˋɪnsɛkt baɪt|I have an insect bite.|我被蟲咬了。@🐝💪
+rash|疹子|ræʃ|I have a rash.|我起疹子了。@sk:rash
+sunburn|曬傷|ˋsʌnˌbɝn|I have a sunburn.|我曬傷了。@sk:burn
+bruise|瘀青|bruz|I have a bruise.|我有瘀青。@sk:bruise
+cut|割傷|kʌt|I have a cut.|我割傷了。@🩹
+bloody nose|流鼻血|ˋblʌdɪ noz|I have a bloody nose.|我流鼻血了。@👃🩸
+broken arm|手臂骨折|ˋbrokən ɑrm|I have a broken arm.|我手臂骨折了。@💪🦴
+toothache|牙痛|ˋtuθˌek|I have a toothache.|我牙痛。@🦷⚡
+stomachache|肚子痛|ˋstʌməkˌek|I have a stomachache.|我肚子痛。@b:belly:⚡
+runny nose|流鼻水|ˋrʌnɪ noz|I have a runny nose.|我流鼻水。@👃💧
+fever|發燒|ˋfivɚ|I have a fever.|我發燒了。@🤒
+cough|咳嗽|kɔf|I have a cough.|我咳嗽。@😷
+cold|感冒|kold|I have a cold.|我感冒了。@🧣🤧
+headache|頭痛|ˋhɛdˌek|I have a headache.|我頭痛。@b:head:⚡
+earache|耳朵痛|ˋɪrˌek|I have an earache.|我耳朵痛。@b:ear:⚡
+sore throat|喉嚨痛|sor θrot|I have a sore throat.|我喉嚨痛。@b:neck:⚡`],
+14:['感覺 Feelings',`excited|興奮的|ɪkˋsaɪtɪd|He is excited.|他很興奮。@🤩
+happy|開心的|ˋhæpɪ|She is happy.|她很開心。@😊
+sleepy|想睡的|ˋslipɪ|I am sleepy.|我想睡覺。@😪
+sad|難過的|sæd|He is sad.|他很難過。@😢
+bored|無聊的|bord|I am bored.|我覺得無聊。@😑
+hot|覺得熱|hɑt|I am hot.|我好熱。@🥵
+cold|覺得冷|kold|I am cold.|我好冷。@🥶
+hungry|餓的|ˋhʌŋgrɪ|I am hungry.|我餓了。@🤤🍔
+thirsty|渴的|ˋθɝstɪ|I am thirsty.|我渴了。@🥤
+angry|生氣的|ˋæŋgrɪ|He is angry.|他很生氣。@😠
+dizzy|頭暈的|ˋdɪzɪ|I am dizzy.|我頭暈。@😵‍💫
+sick|生病的；不舒服|sɪk|She is sick.|她生病了。@🤢
+worried|擔心的|ˋwɝɪd|Mom is worried.|媽媽很擔心。@😟
+scared|害怕的|skɛrd|I am scared.|我很害怕。@😱
+embarrassed|尷尬的|ɪmˋbærəst|He is embarrassed.|他很尷尬。@😳
+surprised|驚訝的|sɚˋpraɪzd|She is surprised.|她很驚訝。@😲`]});
+
+const svg=(b,vb='0 0 120 100')=>`<svg class="pic" viewBox="${vb}" role="img" aria-label="圖">${b}</svg>`;
+const rc=(x,y,w,h,f,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#333" stroke-width="2" opacity="${o}"/>`;
+const ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#333" stroke-width="2"/>`;
+const tx=(x,y,t,s=20)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+const COL=['#d9463b','#e08a00','#2e9e4f','#1b4fb0','#8a3fb5'];
+const emo=e=>svg(tx(60,52,e,56));
+function clock(h,m,extra){let s=ci(60,50,44,'#fff');for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=tx(60+35*Math.sin(a),50-35*Math.cos(a),i,9)}
+const hand=(a,l,w,c)=>`<line x1="60" y1="50" x2="${60+l*Math.sin(a)}" y2="${50-l*Math.cos(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+return svg(s+hand((h%12+m/60)*Math.PI/6,20,5,'#222')+hand(m*Math.PI/30,30,3,'#d9463b')+(extra?tx(105,14,extra,22):''))}
+const SHAPE={circle:ci(60,50,40,'#ffd23f'),square:rc(22,12,76,76,'#ffd23f'),rect:rc(8,24,104,52,'#ffd23f'),
+tri:'<path d="M60 8L108 90H12Z" fill="#ffd23f" stroke="#333" stroke-width="2"/>',oval:'<ellipse cx="60" cy="50" rx="52" ry="32" fill="#ffd23f" stroke="#333" stroke-width="2"/>',
+dia:'<path d="M60 4L98 50L60 96L22 50Z" fill="#ffd23f" stroke="#333" stroke-width="2"/>',
+heart:'<path d="M60 90C-10 45 25-8 60 28C95-8 130 45 60 90Z" fill="#ffd23f" stroke="#333" stroke-width="2"/>',
+star:'<path d="M60 5L72 37H107L79 58L89 92L60 72L31 92L41 58L13 37H48Z" fill="#ffd23f" stroke="#333" stroke-width="2"/>'};
+const box=(x,y)=>rc(x,y,36,36,'#c8965a'),ball=(x,y)=>ci(x,y,13,'#d9463b');
+const arrow=(d)=>`<path d="${d}" fill="none" stroke="#1b4fb0" stroke-width="4" marker-end="url(#ah)"/>`;
+const AH='<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b4fb0"/></marker></defs>';
+const PREP={in:'<path d="M30 30V85H90V30" fill="#e8c79a" stroke="#333" stroke-width="3"/>'+ball(60,70),
+out:box(20,52)+ball(94,28)+AH+arrow('M40 48Q58 8 78 24'),left:box(68,50)+ball(28,73),right:box(16,50)+ball(92,73),
+front:rc(34,22,54,54,'#c8965a')+ball(62,74),behind:ball(60,26)+rc(34,30,54,54,'#c8965a'),
+by:box(22,50)+ball(86,73),next:box(40,50)+ball(89,73),
+across:rc(48,56,24,30,'#c8965a')+ball(18,70)+ci(102,70,13,'#1b4fb0')+tx(18,45,'🙂',18)+tx(102,45,'Amy',14),
+between:box(8,50)+box(76,50)+ball(60,73),under:rc(20,30,80,10,'#c8965a')+rc(26,40,8,48,'#c8965a')+rc(86,40,8,48,'#c8965a')+ball(60,75),
+on:box(42,52)+ball(60,39),up:'<path d="M10 90H35V70H60V50H85V30H112V90Z" fill="#e8c79a" stroke="#333" stroke-width="2"/>'+ball(22,76)+AH+arrow('M20 56L75 14'),
+down:'<path d="M14 20L106 88H14Z" fill="#e8c79a" stroke="#333" stroke-width="2"/>'+ball(32,19)+AH+arrow('M55 24L100 58')};
+
+// 身體部位：臉部特寫或全身，紅圈標位置
+const SKIN='#ffd9b3';
+const HEADP={head:[60,46,44],hair:[60,20,17],face:[60,50,27],ear:[91,48,10],eye:[48,42,8],nose:[60,54,8],mouth:[60,67,11],chin:[60,79,8],neck:[60,90,11]};
+const BODYP={shoulder:[41,33,9],arm:[30,46,13],elbow:[29,48,7],hand:[20,66,9],finger:[16,73,5],chest:[60,40,13],back:[60,45,18],belly:[60,56,11],leg:[50,77,13],knee:[50,76,7],foot:[45,95,8],toe:[39,96,4]};
+function body(part,mark){const line=(d,w)=>`<path d="${d}" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+let s,p=HEADP[part];
+if(p){s=rc(52,76,16,22,SKIN)+ci(60,48,32,SKIN)+ci(28,48,6,SKIN)+ci(92,48,6,SKIN)+'<path d="M28 44Q28 10 60 12Q92 10 92 44Q80 26 60 28Q40 26 28 44Z" fill="#7a4a21"/>'+ci(48,42,3,'#222')+ci(72,42,3,'#222')+'<path d="M60 46L56 57H62M50 66Q60 73 70 66" stroke="#333" stroke-width="2" fill="none"/>'}
+else{p=BODYP[part];const back=part==='back';
+s=line('M45 34L30 48L20 66',8)+line('M75 34L90 48L100 66',8)+line('M20 66L15 74M20 66L20 76M100 66L105 74M100 66L100 76',3)+line('M52 62L50 76L47 93',10)+line('M68 62L70 76L73 93',10)+line('M47 95L40 96M73 95L80 96',7)+rc(43,28,34,36,back?'#d9463b':'#4a90d9')+ci(60,15,12,back?'#7a4a21':SKIN)+(back?tx(60,46,'BACK',9):ci(56,13,1.5,'#222')+ci(64,13,1.5,'#222'))}
+return svg(s+(mark?tx(p[0]+(part==='back'?0:6),p[1],mark,part==='back'?26:22):`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="none" stroke="#e00000" stroke-width="3.5"/>`))}
+function extra(c){
+if(c==='comb')return svg(tx(50,56,'🙂',58)+'<path d="M18 40Q25 8 62 14" fill="none" stroke="#7a4a21" stroke-width="10" stroke-linecap="round"/>'+rc(70,8,44,10,'#1b4fb0')+[0,1,2,3,4,5].map(i=>rc(73+i*7,18,3,18,'#1b4fb0')).join(''));
+if(c.startsWith('b:')){const [,p,m]=c.split(':');return body(p,m)}
+if(c.startsWith('h:')){const k=c.slice(2),col=k[0]==='#'?k:'#7a4a21';let hair;
+if(k==='curly')hair=[[30,34],[36,20],[50,12],[68,12],[83,20],[90,34],[26,50],[94,50],[28,66],[92,66]].map(a=>ci(a[0],a[1],11,col)).join('');
+else hair=`<path d="M24 ${k==='straight'?96:66}V42Q28 8 60 8Q92 8 96 42V${k==='straight'?96:66}H80V40H40V${k==='straight'?96:66}Z" fill="${col}" stroke="#333"/>`;
+return svg(ci(60,52,28,SKIN)+hair+ci(50,50,3,'#222')+ci(70,50,3,'#222')+'<path d="M50 66Q60 73 70 66" stroke="#333" stroke-width="2" fill="none"/>')}
+if(c.startsWith('ey:'))return svg([34,86].map(x=>`<ellipse cx="${x}" cy="50" rx="24" ry="17" fill="#fff" stroke="#333" stroke-width="2"/>`+ci(x,50,12,c.slice(3))+`<circle cx="${x+4}" cy="46" r="3" fill="#fff"/>`).join(''));
+if(c.startsWith('fg:')){const k=c.slice(3),fig=(x,h,w,col)=>ci(x,88-h-10,10,col)+`<ellipse cx="${x}" cy="${88-h/2}" rx="${w}" ry="${h/2}" fill="${col}" stroke="#333" stroke-width="2"/>`;
+if(k==='fat')return svg(fig(60,54,36,'#8bc34a'));if(k==='thin')return svg(fig(60,62,6,'#8bc34a'));
+return svg(fig(35,62,13,k==='tall'?'#d9463b':'#ddd')+fig(85,28,13,k==='short'?'#d9463b':'#ddd'))}
+if(c.startsWith('sk:')){const k=c.slice(3),arm=rc(8,36,104,30,k==='burn'?'#ff6b55':SKIN);
+return svg(arm+(k==='rash'?[[40,44],[50,56],[58,46],[66,58],[74,44],[82,54],[48,48]].map(a=>ci(a[0],a[1],3,'#d9463b')).join(''):k==='bruise'?'<ellipse cx="60" cy="51" rx="16" ry="10" fill="#6a4c9c" opacity=".8"/>':tx(98,18,'☀️',26)))}
+return null}
+function pic(c,L){
+const ex=extra(c);if(ex)return ex;
+if(L===1){const e=c.slice(2);return e==='fan'?svg('<path d="M60 88L10 40Q60-5 110 40Z" fill="#ffd23f" stroke="#333" stroke-width="2"/><path d="M60 88L28 24M60 88V14M60 88L92 24" stroke="#333"/>'+ci(60,88,6,'#c8965a')):emo(e)}
+if(L===2)return svg(`<text x="60" y="52" font-size="52" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${COL[c%5]}">${c}</text>`);
+if(L===3){let s='';for(let i=1;i<=10;i++){const x=(i-1)*12+6,on=i==c;s+=`<circle cx="${x}" cy="48" r="${on?6:4}" fill="${on?'#d9463b':'#bbb'}"/>`+tx(x,66,i,8)}return svg(s+tx(14,22,'🏁',18)+tx(60,86,'從左邊開始排',9))}
+if(c[0]==='d'&&c.length===2){const n=+c[1];let s='';'日一二三四五六'.split('').forEach((d,i)=>{s+=rc(i*17+1,30,16,40,i===n?'#d9463b':'#fff')+tx(i*17+9,50,d,11)});return svg(s)}
+if(L===4){const m=c.split(' ');return m.length>1?svg(rc(20,8,80,84,'#fff')+rc(20,8,80,22,'#d9463b')+tx(48,58,m[0],30)+tx(80,62,m[1],24)):emo(c)}
+if(/^t\d/.test(c)){const [h,m]=c.slice(1).split(':').map(Number);return clock(h,m)}
+if(c==='n12')return clock(12,0,'☀️');if(c==='m12')return clock(12,0,'🌙');
+if(c.startsWith('s:'))return svg(SHAPE[c.slice(2)]);
+if(c.startsWith('c:'))return svg(`<path d="M60 8C75-2 85 20 100 24C118 35 100 50 108 66C110 86 84 80 74 92C60 104 46 84 30 86C8 84 20 62 10 50C4 30 30 30 34 16C42 2 52 14 60 8Z" fill="${c.slice(2)}" stroke="#555" stroke-width="2"/>`);
+if(c.startsWith('cup'))return svg((c==='cup1'?rc(42,24,36,64,'#4aa3ff'):'')+'<path d="M38 14L42 90H78L82 14" fill="none" stroke="#333" stroke-width="3"/>');
+if(c.startsWith('ln:'))return svg(c.endsWith('long')?rc(5,44,110,12,'#e08a00'):rc(44,44,32,12,'#e08a00'));
+if(c.startsWith('sz:'))return svg(ci(40,50,34,c.endsWith('big')?'#d9463b':'#ddd')+ci(98,70,11,c.endsWith('little')?'#d9463b':'#ddd'));
+if(c.startsWith('sh:')){const k=c.slice(3),base=tx(60,52,'👕',60);return svg(base+({dirty:ci(52,52,7,'#7a4a21')+ci(70,66,5,'#7a4a21')+ci(66,42,4,'#7a4a21'),clean:tx(98,22,'✨',24),wet:tx(98,30,'💧',24)+tx(22,70,'💧',24),dry:tx(98,22,'☀️',24)})[k])}
+if(c.startsWith('stack'))return svg(c.endsWith('1')?[0,1,2,3].map(i=>rc(34,26+i*15,52,14,COL[i])).join(''):[[10,60,-25],[50,30,40],[40,66,8],[70,54,-50]].map((p,i)=>`<g transform="rotate(${p[2]} ${p[0]+20} ${p[1]+6})">${rc(p[0],p[1],44,12,COL[i])}</g>`).join(''));
+if(c.startsWith('th:'))return svg(c.endsWith('thick')?rc(8,30,104,40,'#c8965a'):rc(8,48,104,4,'#c8965a'));
+if(c.startsWith('lamp'))return svg(c.endsWith('1')?rc(8,6,104,88,'#fff6b0')+tx(60,50,'💡',46):rc(8,6,104,88,'#22263a')+tx(60,50,'🌑',40));
+if(c.startsWith('wd:')){const w=c.endsWith('wide')?90:20;return svg(rc(60-w/2,4,w,92,'#888')+`<line x1="60" y1="8" x2="60" y2="92" stroke="#fff" stroke-width="2" stroke-dasharray="8 6"/>`)}
+if(c.startsWith('hl:'))return svg('<line x1="4" y1="92" x2="116" y2="92" stroke="#333" stroke-width="4"/>'+tx(60,c.endsWith('high')?22:76,'🐦',30));
+if(c.startsWith('pr:'))return svg(rc(20,28,80,44,'#fff6b0')+tx(60,50,c.slice(3),28));
+if(c.startsWith('p:'))return svg(PREP[c.slice(2)]);
+return emo(c)}
+
+const LES=Object.entries(RAW).map(([n,[title,txt]])=>({n:+n,title,items:txt.split('\n').map(r=>{const [a,c]=r.split('@');const [w,zh,k,e,ez]=a.split('|');
+const d={L:+n,w,zh,k,e,ez,c,id:n+':'+w};d.pic=pic(c,+n);if(+n===1)d.up=c[0];return d})}));
+const ALL=LES.flatMap(l=>l.items);
+// 意思或圖太像的詞，不放在同一題的選項裡
+const SAME=[['9:by','9:next to'],['7:round','6:circle'],['7:square','6:square'],['7:light','8:light'],['7:hard','7:heavy'],['4:summer','4:August'],['11:pretty','11:cute'],['10:head','10:face'],['10:head','10:hair'],['12:sneeze','12:blow my nose'],['12:sneeze','13:cold'],['12:smile','14:happy'],['12:laugh','14:happy'],['12:cry','14:sad'],['12:sleep','14:sleepy'],['12:yawn','14:sleepy'],['13:cold','13:runny nose'],['13:cold','13:cough'],['13:fever','14:sick'],['13:cold','14:sick']];
+const clash=(a,b)=>a.w===b.w||a.c===b.c||a.zh===b.zh||SAME.some(g=>g.includes(a.id)&&g.includes(b.id));
+const NAMES=['Ryan','Becky'],KEY='unit1-basics';
+let S={who:'Ryan',p:{}},canSave=true;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){canSave=false}
+const me=()=>S.p[S.who]||(S.p[S.who]={stars:0,best:{},wrong:[]});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
+let acc='en-US',voices=[];const synth=window.speechSynthesis;
+if(synth){const g=()=>voices=synth.getVoices();g();synth.onvoiceschanged=g}
+function say(t){if(!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=acc;u.rate=.8;const o=voices.find(x=>x.lang.replace('_','-')===acc);if(o)u.voice=o;synth.speak(u)}
+const $=i=>document.getElementById(i),v=$('v');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function btn(t,f,c){const b=el('button',c,t);b.onclick=f;return b}
+let cur=null,type,list,i,score,wrong,total;
+function head(){$('tot').textContent='⭐ '+me().stars;$('ttl').textContent=cur===null?'Unit 1–2 英文練習':cur===0?'第一單元總複習':cur===-1?'第二單元總複習':`第${cur}課 ${LES[cur-1].title}`;
+$('who').innerHTML='';NAMES.forEach(n=>$('who').append(btn('👤 '+n,()=>{S.who=n;save();home()},n===S.who?'on':'')))}
+const starsOf=s=>'⭐'.repeat(s)+'☆'.repeat(3-s);
+function home(){cur=null;head();v.innerHTML='';const m=el('div','menu');
+[[0,'Unit 1 Basics 基礎',l=>l.n<10],[-1,'Unit 2 Body 身體',l=>l.n>=10]].forEach(([rev,name,f])=>{m.append(el('h3',null,name));
+LES.filter(f).forEach(l=>{const got=Object.entries(me().best).filter(([k])=>k.startsWith(l.n+'-')).reduce((t,[,s])=>t+s,0);
+m.append(btn(`<span>${l.n}. ${l.title}</span><span>⭐${got}/${games(l.n).length*3}</span>`,()=>{cur=l.n;learn()}))});
+m.append(btn(`<span>🏆 ${name.slice(0,6)} 總複習</span><span>▶</span>`,()=>{cur=rev;menu()}))});
+v.append(m,el('div','s',canSave?'星星和錯題會存在這台裝置的這個瀏覽器。':'這個瀏覽器目前無法存檔。'))}
+function bar(tab){const r=el('div','row');r.append(btn('🏠 目錄',home));if(cur>0)r.append(btn('📖 學單字',learn,tab==='l'?'on':''));r.append(btn('⭐ 練習遊戲',menu,tab==='p'?'on':''));return r}
+function learn(){head();v.innerHTML='';const g=el('div','grid');LES[cur-1].items.forEach(d=>{
+const c=el('div','card',(d.up?`<div class="L">${d.up}${d.up.toLowerCase()}</div>`:'')+`${d.pic}<div class="w">${d.w}</div><div class="s">[${d.k}]　${d.zh}</div><div class="ex">${d.e}</div><div class="s">${d.ez}</div>`);
+const r=el('div','row');if(d.up)r.append(btn('字母🔊',()=>say(d.up+'.')));r.append(btn('單字🔊',()=>say(d.w)),btn('句子🔊',()=>say(d.e)));c.append(r);g.append(c)});v.append(bar('l'),g)}
+const T={pick:'🖼️ 看圖選單字',ear:'👂 聽音選圖',zh:'🀄 看中文選英文',match:'🔗 連連看',spell:'🔤 拼拼看',sent:'📝 句子填空',cas:'🔠 大寫配小寫',count:'⭐ 數星星',opp:'↔️ 找相反詞'};
+function games(n){const g=['pick','ear','zh','match','spell','sent'];if(n===1)g.push('cas');if(n===2)g.push('count');if(n===7||n===8||n===11)g.push('opp');return g}
+const OPP={7:'empty-full,round-square,cold-hot,new-old,short-long,light-heavy,big-little,soft-hard,dirty-clean,wet-dry',8:'neat-messy,sweet-sour,thick-thin,loud-quiet,dark-light,wide-narrow,high-low,fast-slow,cheap-expensive',11:'pretty-ugly,fat-thin,young-old,tall-short,curly hair-straight hair'};
+const words=()=>cur>0?LES[cur-1].items:ALL.filter(d=>cur===0?d.L<10:d.L>=10);
+const pool=()=>{let p=words();if(type==='count')p=p.filter(d=>+d.c>0&&+d.c<=20);return p};
+function menu(){head();v.innerHTML='';const m=el('div','menu'),p=me();
+(cur>0?games(cur):['pick','ear','zh','match','spell','sent']).forEach(k=>m.append(btn(`<span>${T[k]}</span><span>${starsOf(p.best[cur+'-'+k]||0)}</span>`,()=>start(k))));
+const w=words().filter(d=>p.wrong.includes(d.id));if(w.length)m.append(btn(`<span>💪 複習錯題</span><span>${w.length} 個</span>`,()=>start('pick',w)));
+v.append(bar('p'),m)}
+function pickSet(src,n){const o=[];for(const d of shuf(src)){if(!o.some(x=>clash(x,d)))o.push(d);if(o.length===n)break}return o}
+function choices(d,src){const o=[d];for(const x of shuf(src)){if(!o.some(y=>clash(x,y)))o.push(x);if(o.length===4)break}return shuf(o)}
+function start(k,only){type=k;i=0;score=0;wrong=[];
+if(k==='match'){list=pickSet(pool(),6);total=list.length;return match()}
+if(k==='opp'){const it=LES[cur-1].items,f=w=>it.find(d=>d.w===w);list=shuf(OPP[cur].split(',')).map(p=>{const [a,b]=shuf(p.split('-'));return{...f(a),ans:f(b)}})}
+else list=shuf(only||pool()).slice(0,10);total=list.length;ask()}
+function good(d){score++;const p=me();p.stars++;p.wrong=p.wrong.filter(n=>n!==d.id);save();head()}
+function bad(d){if(!wrong.some(x=>x.id===d.id))wrong.push(d);const p=me();if(!p.wrong.includes(d.id))p.wrong.push(d.id);save()}
+function next(q,d){q.append(el('div','fb',`${d.w}　${d.zh}`),btn(i+1<list.length?'下一題 ➜':'看成績',()=>{i++;ask()}))}
+function ask(){head();v.innerHTML='';if(i>=list.length)return end();const d=list[i];
+const q=el('div','q',`<div class="s">${T[type]}　第 ${i+1}/${list.length} 題</div>`);v.append(bar('p'),q);
+if(type==='spell')return spell(q,d);
+const t=type==='opp'?d.ans:d;
+if(type==='pick')q.innerHTML+=d.pic;
+if(type==='zh')q.innerHTML+=`<div class="big">${d.zh}</div>`;
+if(type==='cas')q.innerHTML+=`<div class="big">${d.up}</div>`;
+if(type==='opp')q.innerHTML+=`<div class="big">${d.w}</div><div class="s">${d.zh}　的相反詞是？</div>`;
+if(type==='count')q.innerHTML+=`<div class="stars">${'★'.repeat(+d.c)}</div><div>有幾顆星星？</div>`;
+if(type==='sent')q.innerHTML+=`<div class="big">${d.e.replace(new RegExp('\\b'+d.w+'\\b','i'),'_____')}</div><div class="s">${d.ez}</div>`;
+if(type==='ear'){q.append(btn('🔊 再聽一次',()=>say(d.w)));setTimeout(()=>say(d.w),250)}
+const opts=choices(t,pool()),o=el('div','opts');let done=false;
+opts.forEach(x=>o.append(btn(type==='ear'?x.pic:type==='cas'?x.up.toLowerCase():x.w,e=>{if(done)return;done=true;const b=e.currentTarget;
+if(x===t){b.classList.add('ok');good(d)}else{b.classList.add('no');o.children[opts.indexOf(t)].classList.add('ok');bad(d)}
+say(type==='sent'?d.e:t.w);next(q,t)})));q.append(o)}
+function spell(q,d){q.innerHTML+=d.pic+`<div>${d.zh}</div>`;q.append(btn('🔊 聽',()=>say(d.w)));
+const target=d.w.replace(/[^a-z]/gi,'');let typed='',miss=false;
+const show=()=>{let k=0;return [...d.w].map(c=>c===' '?'&nbsp;&nbsp;':/[a-z]/i.test(c)?(typed[k++]||'_'):c).join(' ')};
+const out=el('div','word',show()),o=el('div','row'),fb=el('div','fb');q.append(out,o,fb);
+shuf([...target]).forEach(c=>o.append(btn(c,e=>{if(typed.length>=target.length)return;
+if(c!==target[typed.length]){miss=true;fb.textContent='再想一下！';return}
+typed+=c;e.currentTarget.style.visibility='hidden';fb.textContent='';out.innerHTML=show();
+if(typed===target){miss?bad(d):good(d);say(d.w);next(q,d)}},'tile')))}
+function match(){head();v.innerHTML='';const q=el('div','q',`<div class="s">${T.match}　點圖，再點它的英文</div>`),o=el('div','opts');q.append(o);v.append(bar('p'),q);
+const L=shuf(list),R=shuf(list);let sel=null,left=list.length;const missed=new Set();
+for(let r=0;r<list.length;r++){const a=L[r],b=R[r];
+const A=btn(a.pic,()=>{if(A.classList.contains('ok'))return;o.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));A.classList.add('sel');sel={d:a,el:A}});
+const B=btn(b.w,()=>{if(!sel||B.classList.contains('ok'))return;say(b.w);
+if(sel.d===b){[sel.el,B].forEach(x=>{x.classList.remove('sel');x.classList.add('ok')});if(!missed.has(b))good(b);sel=null;if(!--left)q.append(btn('看成績',end))}
+else{missed.add(sel.d);bad(sel.d);B.classList.add('no');setTimeout(()=>B.classList.remove('no'),500)}});
+o.append(A,B)}}
+function end(){const r=score/total,s=r===1?3:r>=.7?2:r>=.4?1:0,p=me(),key=cur+'-'+type;p.best[key]=Math.max(p.best[key]||0,s);save();head();v.innerHTML='';
+const q=el('div','q',`<div class="big">${starsOf(s)}</div><div class="big">${score} / ${total}</div>`);
+if(wrong.length)q.append(el('p',null,'要加強：'+wrong.map(d=>d.w+' '+d.zh).join('、')));
+const b=el('div','row');b.append(btn('再玩一次',()=>start(type)),btn('換遊戲',menu),btn('回目錄',home));q.append(b);v.append(q)}
+$('ac').onclick=()=>{acc=acc==='en-US'?'en-GB':'en-US';$('ac').textContent=acc==='en-US'?'🔊 美式':'🔊 英式';say('hello')};
+home();
+
+</script></body></html>
