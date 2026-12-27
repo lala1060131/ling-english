@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 1–2 英文練習</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>英文學習探索書屋</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#fff8e6;color:#222}
 header{background:#f7b500;color:#fff;padding:12px 16px;font-size:18px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
@@ -16,6 +16,12 @@ button.on{background:#f7b500;color:#fff}
 button.ok{background:#2e9e4f;border-color:#2e9e4f;color:#fff}button.no{background:#d9463b;border-color:#d9463b;color:#fff}
 button.sel{background:#1b4fb0;border-color:#1b4fb0;color:#fff}.fb{min-height:26px;margin:10px 0;font-weight:700}
 .tile{font-size:24px;min-width:46px}.menu button{width:100%;display:flex;justify-content:space-between;text-align:left;gap:8px;font-size:18px;margin-bottom:8px;padding:13px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px}.door{display:flex;flex-direction:column;gap:6px}
+.enter{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-width:3px;border-radius:20px}
+.door .face{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}span.face{display:flex;align-items:center;justify-content:center;font-size:84px;background:#ffefc2}
+.nm{font-size:28px;font-weight:800;color:#1b4fb0}.small{font-size:13px;padding:5px}.hello{text-align:center;font-size:19px;font-weight:700;margin:6px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:8px}.chip .face{width:34px;height:34px;border-radius:50%;object-fit:cover;font-size:22px}
+[hidden]{display:none!important}
 </style></head><body><header><span id="ttl"></span><span id="tot"></span></header><main>
 <div class="row" id="who"></div><div class="row"><button id="ac">🔊 美式</button></div><div id="v"></div></main>
 <script>
@@ -288,6 +294,7 @@ scared|害怕的|skɛrd|I am scared.|我很害怕。@😱
 embarrassed|尷尬的|ɪmˋbærəst|He is embarrassed.|他很尷尬。@😳
 surprised|驚訝的|sɚˋpraɪzd|She is surprised.|她很驚訝。@😲`]});
 
+const PHOTOS={};
 const svg=(b,vb='0 0 120 100')=>`<svg class="pic" viewBox="${vb}" role="img" aria-label="圖">${b}</svg>`;
 const rc=(x,y,w,h,f,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#333" stroke-width="2" opacity="${o}"/>`;
 const ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#333" stroke-width="2"/>`;
@@ -381,8 +388,20 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function btn(t,f,c){const b=el('button',c,t);b.onclick=f;return b}
 let cur=null,type,list,i,score,wrong,total;
-function head(){$('tot').textContent='⭐ '+me().stars;$('ttl').textContent=cur===null?'Unit 1–2 英文練習':cur===0?'第一單元總複習':cur===-1?'第二單元總複習':`第${cur}課 ${LES[cur-1].title}`;
-$('who').innerHTML='';NAMES.forEach(n=>$('who').append(btn('👤 '+n,()=>{S.who=n;save();home()},n===S.who?'on':'')))}
+function head(){$('ac').parentNode.hidden=false;$('tot').textContent='⭐ '+me().stars;$('ttl').textContent=cur===null?'📚 '+S.who+' 的書屋':cur===0?'第一單元總複習':cur===-1?'第二單元總複習':`第${cur}課 ${LES[cur-1].title}`;
+$('who').innerHTML='';$('who').append(btn(`${face(S.who)} ${S.who}（換人）`,door,'chip'))}
+const PKEY='unit1-photos';let PICS={};try{PICS=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){}
+const AVA={Becky:'👧',Ryan:'👦'};
+function face(n){const src=PICS[n]||PHOTOS[n];return src?`<img class="face" src="${src}" alt="${n}">`:`<span class="face">${AVA[n]}</span>`}
+function setPhoto(n,file){const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=360;
+c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)*.2,s,s,0,0,360,360);PICS[n]=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);
+try{localStorage.setItem(PKEY,JSON.stringify(PICS))}catch(e){alert('照片無法儲存在這個瀏覽器')}door()};im.onerror=()=>alert('這張照片打不開，請換一張');im.src=url}
+function door(){cur=null;head();$('ttl').textContent='📚 英文學習探索書屋';$('who').innerHTML='';$('tot').textContent='';$('ac').parentNode.hidden=true;v.innerHTML='';
+v.append(el('div','hello','你是誰呢？點自己的照片進書屋！'));const g=el('div','doors');
+['Becky','Ryan'].forEach(n=>{const box=el('div','door'),p=S.p[n];
+box.append(btn(`${face(n)}<span class="nm">${n}</span><span class="s">⭐ ${p?p.stars:0}</span>`,()=>{S.who=n;save();home()},'enter'));
+const f=el('input');f.type='file';f.accept='image/*';f.hidden=true;f.onchange=()=>f.files[0]&&setPhoto(n,f.files[0]);
+box.append(f,btn('📷 換照片',()=>f.click(),'small'));g.append(box)});v.append(g)}
 const starsOf=s=>'⭐'.repeat(s)+'☆'.repeat(3-s);
 function home(){cur=null;head();v.innerHTML='';const m=el('div','menu');
 [[0,'Unit 1 Basics 基礎',l=>l.n<10],[-1,'Unit 2 Body 身體',l=>l.n>=10]].forEach(([rev,name,f])=>{m.append(el('h3',null,name));
@@ -448,6 +467,6 @@ const q=el('div','q',`<div class="big">${starsOf(s)}</div><div class="big">${sco
 if(wrong.length)q.append(el('p',null,'要加強：'+wrong.map(d=>d.w+' '+d.zh).join('、')));
 const b=el('div','row');b.append(btn('再玩一次',()=>start(type)),btn('換遊戲',menu),btn('回目錄',home));q.append(b);v.append(q)}
 $('ac').onclick=()=>{acc=acc==='en-US'?'en-GB':'en-US';$('ac').textContent=acc==='en-US'?'🔊 美式':'🔊 英式';say('hello')};
-home();
+door();
 
 </script></body></html>
