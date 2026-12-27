@@ -21,6 +21,7 @@ button.sel{background:#1b4fb0;border-color:#1b4fb0;color:#fff}.fb{min-height:26p
 .door .face{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}span.face{display:flex;align-items:center;justify-content:center;font-size:84px;background:#ffefc2}
 .nm{font-size:28px;font-weight:800;color:#1b4fb0}.small{font-size:13px;padding:5px}.hello{text-align:center;font-size:19px;font-weight:700;margin:6px 0 14px}
 .chip{display:inline-flex;align-items:center;gap:8px}.chip .face{width:34px;height:34px;border-radius:50%;object-fit:cover;font-size:22px}
+.unit summary{font-size:19px;font-weight:800;padding:12px;background:#ffefc2;border-radius:12px;margin-bottom:8px;cursor:pointer}
 [hidden]{display:none!important}
 </style></head><body><header><span id="ttl"></span><span id="tot"></span></header><main>
 <div class="row" id="who"></div><div class="row"><button id="ac">🔊 美式</button></div><div id="v"></div></main>
@@ -293,6 +294,245 @@ worried|擔心的|ˋwɝɪd|Mom is worried.|媽媽很擔心。@😟
 scared|害怕的|skɛrd|I am scared.|我很害怕。@😱
 embarrassed|尷尬的|ɪmˋbærəst|He is embarrassed.|他很尷尬。@😳
 surprised|驚訝的|sɚˋpraɪzd|She is surprised.|她很驚訝。@😲`]});
+Object.assign(RAW,{
+15:['家人 Family',`mother|媽媽|ˋmʌðɚ|She is my mother.|她是我媽媽。@fm:mother
+father|爸爸|ˋfɑðɚ|He is my father.|他是我爸爸。@fm:father
+sister|姊妹|ˋsɪstɚ|She is my sister.|她是我的姊妹。@fm:sister
+brother|兄弟|ˋbrʌðɚ|He is my brother.|他是我的兄弟。@fm:brother
+grandmother|奶奶；外婆|ˋgrændˌmʌðɚ|My grandmother can cook.|我奶奶會煮飯。@fm:gm
+grandfather|爺爺；外公|ˋgrændˌfɑðɚ|My grandfather likes tea.|我爺爺喜歡喝茶。@fm:gf
+aunt|阿姨；姑姑|ænt|My aunt is nice.|我阿姨人很好。@fm:aunt
+uncle|叔叔；舅舅|ˋʌŋkl̩|My uncle is tall.|我叔叔很高。@fm:uncle
+cousin|堂／表兄弟姊妹|ˋkʌzn̩|I play with my cousin.|我和表妹玩。@fm:cousin
+parents|父母|ˋpɛrənts|I love my parents.|我愛我的父母。@fm:parents
+grandparents|祖父母|ˋgrændˌpɛrənts|I visit my grandparents.|我去看爺爺奶奶。@fm:gp
+me|我|mi|This picture is for me.|這張圖是給我的。@fm:me`],
+16:['房子與公寓 House and Apartment',`chimney|煙囪|ˋtʃɪmnɪ|The house has a chimney.|房子有煙囪。@i:chimney
+roof|屋頂|ruf|The roof is red.|屋頂是紅色的。@i:roof
+steps|台階|stɛps|Sit on the steps.|坐在台階上。@i:steps
+porch|門廊|portʃ|We sit on the porch.|我們坐在門廊。@i:porch
+mailbox|信箱|ˋmelˌbɑks|The letter is in the mailbox.|信在信箱裡。@📫
+front yard|前院|frʌnt jɑrd|We play in the front yard.|我們在前院玩。@i:yard
+garden|菜園；花園|ˋgɑrdn̩|She works in the garden.|她在花園忙。@🥕🥬
+flowers|花|ˋflaʊɚz|I like flowers.|我喜歡花。@💐
+tree|樹|tri|A bird is in the tree.|鳥在樹上。@🌳
+garage|車庫|gəˋrɑʒ|The car is in the garage.|車子在車庫。@i:garage
+driveway|車道|ˋdraɪvˌwe|The car is on the driveway.|車子停在車道上。@i:driveway
+parking space|停車格|ˋpɑrkɪŋ spes|This is my parking space.|這是我的停車格。@🅿️
+sidewalk|人行道|ˋsaɪdˌwɔk|Walk on the sidewalk.|走人行道。@i:sidewalk
+stairs|樓梯|stɛrz|I go up the stairs.|我上樓梯。@i:stairs
+balcony|陽台|ˋbælkənɪ|She is on the balcony.|她在陽台上。@i:balcony
+window|窗戶|ˋwɪndo|Open the window.|打開窗戶。@🪟
+door|門|dor|Close the door.|關門。@🚪
+doorbell|門鈴|ˋdorˌbɛl|Ring the doorbell.|按門鈴。@i:doorbell`],
+17:['廚房 Kitchen',`sink|水槽|sɪŋk|Wash it in the sink.|在水槽洗。@i:sink
+stove|瓦斯爐|stov|The pot is on the stove.|鍋子在爐子上。@i:stove
+oven|烤箱（大）|ˋʌvən|The cake is in the oven.|蛋糕在烤箱裡。@i:oven
+microwave|微波爐|ˋmaɪkrəˌwev|Use the microwave.|用微波爐。@i:microwave
+toaster|烤麵包機|ˋtostɚ|The bread is in the toaster.|麵包在烤麵包機裡。@i:toaster
+refrigerator|冰箱|rɪˋfrɪdʒəˌretɚ|Milk is in the refrigerator.|牛奶在冰箱。@i:fridge
+cupboard|櫥櫃|ˋkʌbɚd|Cups are in the cupboard.|杯子在櫥櫃裡。@i:cupboard
+table|桌子|ˋtebl̩|Dinner is on the table.|晚餐在桌上。@i:table
+food|食物|fud|The food is good.|食物很好吃。@🥬🍞🍌
+teakettle|煮水壺|ˋtiˌkɛtl̩|The teakettle is hot.|水壺很燙。@🫖
+pot|湯鍋|pɑt|The soup is in the pot.|湯在鍋子裡。@🍲
+pan|平底鍋|pæn|Cook eggs in a pan.|用平底鍋煎蛋。@🍳
+plate|盤子|plet|Put it on a plate.|放在盤子上。@i:plate
+bowl|碗|bol|I eat a bowl of rice.|我吃一碗飯。@🥣
+glass|玻璃杯|glæs|I drink a glass of milk.|我喝一杯牛奶。@🥛
+cup|茶杯|kʌp|This is my cup.|這是我的杯子。@☕
+fork|叉子|fɔrk|Eat with a fork.|用叉子吃。@🍴
+knife|刀子|naɪf|Be careful with the knife.|小心刀子。@🔪
+spoon|湯匙|spun|I need a spoon.|我需要湯匙。@🥄
+chopsticks|筷子|ˋtʃɑpˌstɪks|I use chopsticks.|我用筷子。@🥢`],
+18:['客廳 Living Room',`armchair|單人沙發|ˋɑrmˌtʃɛr|Grandpa sits in the armchair.|爺爺坐在單人沙發。@i:armchair
+sofa|長沙發|ˋsofə|We sit on the sofa.|我們坐沙發。@🛋️
+coffee table|茶几|ˋkɔfɪ ˋtebl̩|The book is on the coffee table.|書在茶几上。@i:coffeetable
+TV|電視|ˌtiˋvi|I watch TV.|我看電視。@📺
+VCR|錄放影機（舊式）|ˌvisiˋɑr|This is an old VCR.|這是舊錄放影機。@i:vcr
+videotape|錄影帶（舊式）|ˋvɪdɪoˌtep|This is a videotape.|這是一捲錄影帶。@📼
+stereo|音響|ˋstɛrɪo|Turn on the stereo.|打開音響。@🔊🎶🔊
+cassette player|卡帶機（舊式）|kəˋsɛt ˋpleɚ|Dad has a cassette player.|爸爸有卡帶機。@i:cassetteplayer
+CD player|CD 播放器|ˌsiˋdi ˋpleɚ|Put it in the CD player.|放進 CD 播放器。@i:cdplayer
+radio|收音機|ˋredɪo|I listen to the radio.|我聽收音機。@📻
+telephone|電話|ˋtɛləˌfon|The telephone is ringing.|電話響了。@☎️
+bookcase|書櫃|ˋbʊkˌkes|The bookcase is full.|書櫃滿了。@i:bookcase
+fireplace|壁爐|ˋfaɪrˌples|The fireplace is warm.|壁爐很暖。@i:fireplace
+picture|圖畫；照片|ˋpɪktʃɚ|Look at the picture.|看那幅畫。@🖼️
+plant|盆栽；植物|plænt|Water the plant.|幫植物澆水。@🪴
+air conditioner|冷氣機|ɛr kənˋdɪʃənɚ|Turn on the air conditioner.|開冷氣。@i:ac
+carpet|大地毯|ˋkɑrpɪt|The carpet is soft.|地毯很軟。@i:carpet
+floor|地板|flor|Sit on the floor.|坐在地板上。@i:floor
+wall|牆壁|wɔl|The picture is on the wall.|畫在牆上。@i:wall
+ceiling|天花板|ˋsilɪŋ|The light is on the ceiling.|燈在天花板上。@i:ceiling`],
+19:['臥室 Bedroom',`toy box|玩具箱|tɔɪ bɑks|Put it in the toy box.|放進玩具箱。@🧸📦
+dresser|抽屜櫃|ˋdrɛsɚ|Socks are in the dresser.|襪子在抽屜櫃。@i:dresser
+mirror|鏡子|ˋmɪrɚ|Look in the mirror.|照鏡子。@🪞
+brush|梳子（有毛的髮刷）|brʌʃ|This is my hair brush.|這是我的髮刷。@i:brush
+comb|扁梳|kom|I need a comb.|我需要梳子。@i:comb
+rug|小地毯|rʌg|The cat is on the rug.|貓在小地毯上。@i:rug
+night table|床頭櫃|naɪt ˋtebl̩|The lamp is on the night table.|檯燈在床頭櫃上。@i:nighttable
+lamp|檯燈|læmp|Turn on the lamp.|打開檯燈。@i:lamp
+clock|時鐘|klɑk|The clock says eight.|時鐘顯示八點。@⏰
+light|電燈|laɪt|Turn off the light.|關燈。@i:light
+bed|床|bɛd|Go to bed.|上床睡覺。@🛏️
+pillow|枕頭|ˋpɪlo|My pillow is soft.|我的枕頭很軟。@i:pillow
+blanket|毯子|ˋblæŋkɪt|I need a blanket.|我需要毯子。@i:blanket
+quilt|拼布被|kwɪlt|The quilt is warm.|被子很暖。@i:quilt
+shelf|層板架|ʃɛlf|The book is on the shelf.|書在架子上。@i:shelf
+fan|電風扇|fæn|Turn on the fan.|開電風扇。@i:efan
+closet|衣櫥|ˋklɑzɪt|Clothes are in the closet.|衣服在衣櫥裡。@i:closet
+curtains|窗簾|ˋkɝtn̩z|Close the curtains.|拉上窗簾。@i:curtains`],
+20:['浴室 Bathroom',`toothbrush|牙刷|ˋtuθˌbrʌʃ|This is my toothbrush.|這是我的牙刷。@🪥
+toothpaste|牙膏|ˋtuθˌpest|I need toothpaste.|我需要牙膏。@i:toothpaste
+shampoo|洗髮精|ʃæmˋpu|Use some shampoo.|用一些洗髮精。@i:bottle:洗髮
+soap|肥皂|sop|Wash with soap.|用肥皂洗。@🧼
+washcloth|小方巾|ˋwɑʃˌklɔθ|Use a washcloth.|用小方巾。@i:washcloth
+towel|浴巾；毛巾|ˋtaʊəl|Dry off with a towel.|用毛巾擦乾。@i:towel
+lotion|乳液|ˋloʃən|Put on some lotion.|擦點乳液。@🧴
+tissue|面紙|ˋtɪʃu|I need a tissue.|我需要面紙。@i:tissue
+bandage|OK 繃；繃帶|ˋbændɪdʒ|Put a bandage on it.|貼個 OK 繃。@🩹
+bathtub|浴缸|ˋbæθˌtʌb|The bathtub is full.|浴缸滿了。@🛁
+bubble bath|泡泡浴（精）|ˋbʌbl̩ bæθ|I like bubble bath.|我喜歡泡泡浴。@i:bubble
+bath mat|浴室腳踏墊|bæθ mæt|Stand on the bath mat.|站在腳踏墊上。@i:bathmat
+shower|蓮蓬頭；淋浴|ˋʃaʊɚ|I take a shower.|我沖澡。@🚿
+faucet|水龍頭|ˋfɔsɪt|Turn off the faucet.|關水龍頭。@🚰
+toilet|馬桶|ˋtɔɪlɪt|Flush the toilet.|沖馬桶。@🚽
+toilet paper|衛生紙|ˋtɔɪlɪt ˋpepɚ|We need toilet paper.|我們需要衛生紙。@🧻
+scale|體重計|skel|Stand on the scale.|站上體重計。@i:scale
+wastebasket|垃圾桶|ˋwestˌbæskɪt|Put it in the wastebasket.|丟進垃圾桶。@🗑️`],
+21:['家事動詞 House Verbs',`clean up|收拾整理|klin ʌp|I have to clean up.|我得收拾。@🧸➡️📦
+sweep the floor|掃地|swip ðə flor|I sweep the floor.|我掃地。@🧹
+mop the floor|拖地|mɑp ðə flor|She can mop the floor.|她會拖地。@🪣💧
+vacuum the carpet|用吸塵器吸地毯|ˋvækjuəm ðə ˋkɑrpɪt|Dad will vacuum the carpet.|爸爸要吸地毯。@i:vacuum
+dust the furniture|撢家具灰塵|dʌst ðə ˋfɝnɪtʃɚ|Please dust the furniture.|請撢家具。@🪶🪑
+change the sheets|換床單|tʃendʒ ðə ʃits|We change the sheets.|我們換床單。@🔄🛏️
+do the laundry|洗衣服|du ðə ˋlɔndrɪ|Mom has to do the laundry.|媽媽得洗衣服。@🧺🫧
+fold the laundry|摺衣服|fold ðə ˋlɔndrɪ|I can fold the laundry.|我會摺衣服。@👕📚
+put the groceries away|把買回來的東西收好|pʊt ðə ˋgrosərɪz əˋwe|Help me put the groceries away.|幫我收好採買的東西。@🛍️➡️🗄️
+take out the trash|倒垃圾|tek aʊt ðə træʃ|Please take out the trash.|請去倒垃圾。@🗑️🚶
+set the table|擺餐桌|sɛt ðə ˋtebl̩|I set the table.|我擺餐具。@🍽️⬇️
+clear the table|收餐桌|klɪr ðə ˋtebl̩|I clear the table.|我收餐桌。@🍽️⬆️
+wash the dishes|洗碗|wɑʃ ðə ˋdɪʃɪz|I wash the dishes.|我洗碗。@🍽️🫧
+dry the dishes|擦乾碗盤|draɪ ðə ˋdɪʃɪz|Can you dry the dishes?|你能擦乾碗盤嗎？@🍽️🧻
+feed the dog|餵狗|fid ðə dɔg|I feed the dog.|我餵狗。@🐶🦴
+walk the dog|遛狗|wɔk ðə dɔg|We walk the dog.|我們遛狗。@🦮🚶
+turn on the light|開燈|tɝn ɑn ðə laɪt|Please turn on the light.|請開燈。@👆💡
+turn off the light|關燈|tɝn ɔf ðə laɪt|Please turn off the light.|請關燈。@👇🌙`],
+22:['衣服 Clothes',`T-shirt|T 恤|ˋtiˌʃɝt|I'm wearing a T-shirt.|我穿 T 恤。@👕
+shirt|襯衫|ʃɝt|His shirt is white.|他的襯衫是白色的。@👔
+pants|長褲|pænts|These pants are long.|這條褲子很長。@i:pants:#c9a66b
+suit|西裝|sut|Dad wears a suit.|爸爸穿西裝。@🤵
+vest|背心|vɛst|He has a brown vest.|他有一件咖啡色背心。@i:vest
+undershirt|內衣（汗衫）|ˋʌndɚˌʃɝt|This is a clean undershirt.|這是一件乾淨的汗衫。@i:undershirt
+underpants|內褲|ˋʌndɚˌpænts|I put on clean underpants.|我穿乾淨的內褲。@🩲
+pajamas|睡衣褲|pəˋdʒæməz|I wear pajamas to bed.|我穿睡衣睡覺。@i:pajamas
+socks|襪子|sɑks|My socks are white.|我的襪子是白色的。@🧦
+shoes|鞋子（皮鞋）|ʃuz|Put on your shoes.|穿上鞋子。@👞
+sweatshirt|大學 T|ˋswɛtˌʃɝt|I like my green sweatshirt.|我喜歡我的綠色大學 T。@i:sweatshirt
+sweatpants|棉運動褲|ˋswɛtˌpænts|Sweatpants are soft.|棉褲很軟。@i:pants:#4a9a4a
+blouse|女襯衫|blaʊs|Her blouse is pretty.|她的女襯衫很漂亮。@👚
+skirt|裙子|skɝt|She has a red skirt.|她有一件紅裙子。@i:skirt
+dress|洋裝|drɛs|She wears a dress.|她穿洋裝。@👗
+sweater|毛衣|ˋswɛtɚ|The sweater is warm.|毛衣很暖。@i:sweater
+tights|褲襪|taɪts|She wears white tights.|她穿白色褲襪。@i:tights
+bathrobe|浴袍|ˋbæθˌrob|Where is my bathrobe?|我的浴袍呢？@i:bathrobe
+nightgown|睡裙|ˋnaɪtˌgaʊn|She wears a nightgown.|她穿睡裙。@i:nightgown
+slippers|拖鞋|ˋslɪpɚz|Wear your slippers.|穿拖鞋。@🥿`],
+23:['更多衣物配件 More Clothes',`jacket|夾克|ˋdʒækɪt|I found a jacket.|我找到一件夾克。@i:jacket
+coat|大衣|kot|It's cold. Wear a coat.|很冷，穿大衣。@🧥
+raincoat|雨衣|ˋrenˌkot|Take your raincoat.|帶上雨衣。@i:raincoat
+jeans|牛仔褲|dʒinz|I like blue jeans.|我喜歡藍色牛仔褲。@👖
+overalls|吊帶褲|ˋovɚˌɔlz|He wears overalls.|他穿吊帶褲。@i:overalls
+sneakers|球鞋|ˋsnikɚz|I run in sneakers.|我穿球鞋跑步。@👟
+boots|靴子|buts|Wear boots in the rain.|下雨穿靴子。@👢
+hiking boots|登山靴|ˋhaɪkɪŋ buts|I need hiking boots.|我需要登山靴。@🥾
+sandals|涼鞋|ˋsændl̩z|She wears sandals.|她穿涼鞋。@👡
+shorts|短褲|ʃɔrts|I wear shorts in summer.|我夏天穿短褲。@🩳
+swimsuit|泳衣|ˋswɪmˌsut|Bring your swimsuit.|帶泳衣。@🩱
+uniform|制服|ˋjunəˌfɔrm|This is my school uniform.|這是我的學校制服。@i:uniform
+cap|鴨舌帽|kæp|He has a blue cap.|他有一頂藍色鴨舌帽。@🧢
+hat|帽子（有帽簷）|hæt|Grandma has a pink hat.|奶奶有一頂粉紅帽子。@👒
+glasses|眼鏡|ˋglæsɪz|I wear glasses.|我戴眼鏡。@👓
+zipper|拉鍊|ˋzɪpɚ|Close the zipper.|拉上拉鍊。@i:zipper
+pocket|口袋|ˋpɑkɪt|It is in my pocket.|在我口袋裡。@i:pocket
+button|鈕扣|ˋbʌtn̩|I lost a button.|我掉了一顆鈕扣。@i:button`],
+24:['飾品配件 More Accessories',`belt|皮帶|bɛlt|I want to buy a belt.|我想買皮帶。@i:belt
+scarf|圍巾|skɑrf|The scarf is warm.|圍巾很暖。@🧣
+necktie|領帶|ˋnɛkˌtaɪ|Dad has a necktie.|爸爸有一條領帶。@i:necktie
+purse|女用手提包|pɝs|Mom has a new purse.|媽媽有新包包。@👛
+bag|提袋|bæg|Put it in the bag.|放進袋子。@🛍️
+umbrella|雨傘|ʌmˋbrɛlə|Take an umbrella.|帶傘。@🌂
+gloves|手套（分指）|glʌvz|I wear gloves.|我戴手套。@🧤
+mittens|連指手套|ˋmɪtn̩z|The baby wears mittens.|寶寶戴連指手套。@i:mittens
+sunglasses|太陽眼鏡|ˋsʌnˌglæsɪz|I want new sunglasses.|我想要新的太陽眼鏡。@🕶️
+earrings|耳環|ˋɪrˌrɪŋz|Her earrings are small.|她的耳環很小。@i:earrings
+necklace|項鍊|ˋnɛklɪs|She has a necklace.|她有一條項鍊。@📿
+bracelet|手鍊|ˋbreslɪt|I like this bracelet.|我喜歡這條手鍊。@i:bracelet
+ring|戒指|rɪŋ|This is a gold ring.|這是金戒指。@💍
+watch|手錶|wɑtʃ|What a nice watch!|好棒的手錶！@⌚
+key chain|鑰匙圈|ki tʃen|This is my key chain.|這是我的鑰匙圈。@🔑⭕
+wallet|皮夾|ˋwɑlɪt|Money is in the wallet.|錢在皮夾裡。@i:wallet
+barrette|髮夾|bəˋrɛt|She has a barrette.|她有一個髮夾。@i:barrette
+headband|髮箍|ˋhɛdˌbænd|I wear a headband.|我戴髮箍。@i:headband
+bow|蝴蝶結|bo|The bow is pink.|蝴蝶結是粉紅色的。@🎀
+handkerchief|手帕|ˋhæŋkɚˌtʃɪf|I carry a handkerchief.|我帶手帕。@i:hanky`],
+25:['學校場所與物品 School Rooms',`gym|體育館|dʒɪm|We play in the gym.|我們在體育館玩。@🏀🤸
+hall|走廊|hɔl|Don't run in the hall.|走廊不要跑。@i:hall
+girls' room|女廁|gɝlz rum|Where is the girls' room?|女廁在哪裡？@🚺
+boys' room|男廁|bɔɪz rum|Where is the boys' room?|男廁在哪裡？@🚹
+lunchroom|學生餐廳|ˋlʌntʃˌrum|We eat in the lunchroom.|我們在餐廳吃飯。@🍱🥛
+music room|音樂教室|ˋmjuzɪk rum|We sing in the music room.|我們在音樂教室唱歌。@🎹🎵
+library|圖書館|ˋlaɪˌbrɛrɪ|I read in the library.|我在圖書館看書。@📚🤫
+office|辦公室|ˋɔfɪs|The teacher is in the office.|老師在辦公室。@🗄️📞
+classroom|教室|ˋklæsˌrum|This is our classroom.|這是我們的教室。@🧑‍🏫
+flag|旗子|flæg|I see the flag.|我看到旗子。@🚩
+desk|書桌|dɛsk|My book is on the desk.|書在書桌上。@i:desk
+chair|椅子|tʃɛr|Sit on the chair.|坐在椅子上。@🪑
+board|黑板；白板|bord|Look at the board.|看黑板。@i:board
+bulletin board|公布欄|ˋbʊlətɪn bord|It's on the bulletin board.|貼在公布欄上。@📌📋
+globe|地球儀|glob|Find Taiwan on the globe.|在地球儀上找台灣。@🌐
+computer|電腦|kəmˋpjutɚ|I use a computer.|我用電腦。@🖥️`],
+26:['教室指令 Classroom Verbs',`come here|過來|kʌm hɪr|Please come here.|請過來。@🫴👣
+go to the door|走到門邊|go tu ðə dor|Please go to the door.|請走到門邊。@🚶➡️🚪
+look at the board|看黑板|lʊk æt ðə bord|Please look at the board.|請看黑板。@👀⬛
+touch the desk|摸桌子|tʌtʃ ðə dɛsk|Please touch the desk.|請摸桌子。@👇🟫
+raise your hand|舉手|rez jʊr hænd|Please raise your hand.|請舉手。@✋⬆️
+put your hand down|把手放下|pʊt jʊr hænd daʊn|Please put your hand down.|請把手放下。@✋⬇️
+open your book|打開書本|ˋopən jʊr bʊk|Please open your book.|請打開書。@📖
+close your book|合上書本|kloz jʊr bʊk|Please close your book.|請合上書。@📕
+write your name|寫名字|raɪt jʊr nem|Please write your name.|請寫名字。@✍️📛
+draw a picture|畫一張圖|drɔ ə ˋpɪktʃɚ|Let's draw a picture.|我們來畫圖。@🖍️🖼️
+point to the window|指窗戶|pɔɪnt tu ðə ˋwɪndo|Please point to the window.|請指窗戶。@👉🪟
+pick up your pencil|拿起鉛筆|pɪk ʌp jʊr ˋpɛnsl̩|Please pick up your pencil.|請拿起鉛筆。@✏️⬆️
+take out your book|把書拿出來|tek aʊt jʊr bʊk|Please take out your book.|請把書拿出來。@🎒⬆️📘
+put your book away|把書收起來|pʊt jʊr bʊk əˋwe|Please put your book away.|請把書收起來。@📘⬇️🎒
+stand up|起立|stænd ʌp|Please stand up.|請起立。@🧍⬆️
+sit down|坐下|sɪt daʊn|Please sit down.|請坐下。@🪑⬇️
+be quiet|安靜|bi ˋkwaɪət|Please be quiet.|請安靜。@🤫
+listen carefully|仔細聽|ˋlɪsn̩ ˋkɛrfəlɪ|Please listen carefully.|請仔細聽。@👂
+make two lines|排成兩排|mek tu laɪnz|Please make two lines.|請排成兩排。@i:lines
+count the boys|數男生|kaʊnt ðə bɔɪz|Please count the boys.|請數男生。@👦👦🔢`],
+27:['文具 School Supplies',`glue|膠水|glu|Here is the glue.|膠水在這裡。@i:bottle:膠水
+paper|紙|ˋpepɚ|I need paper.|我需要紙。@📄
+scissors|剪刀|ˋsɪzɚz|Cut with scissors.|用剪刀剪。@✂️
+chalk|粉筆|tʃɔk|Write with chalk.|用粉筆寫。@i:chalk
+paint|顏料|pent|I like red paint.|我喜歡紅色顏料。@🎨
+paintbrush|水彩筆；畫筆|ˋpentˌbrʌʃ|Wash your paintbrush.|洗你的畫筆。@🖌️
+book bag|書包|bʊk bæg|My book bag is heavy.|我的書包很重。@🎒
+notebook|筆記本|ˋnotˌbʊk|This is my notebook.|這是我的筆記本。@📓
+cassette|卡帶（舊式）|kəˋsɛt|This is an old cassette.|這是舊卡帶。@i:cassette
+calculator|計算機|ˋkælkjəˌletɚ|Use a calculator.|用計算機。@🧮
+book|書|bʊk|I read a book.|我看書。@📘
+pencil|鉛筆|ˋpɛnsl̩|Where's my pencil?|我的鉛筆呢？@✏️
+pencil case|鉛筆盒|ˋpɛnsl̩ kes|It is in my pencil case.|在我的鉛筆盒裡。@i:case
+pencil sharpener|削鉛筆機|ˋpɛnsl̩ ˋʃɑrpənɚ|Use the pencil sharpener.|用削鉛筆機。@i:sharpener
+eraser|橡皮擦|ɪˋresɚ|I need an eraser.|我需要橡皮擦。@i:eraser
+marker|麥克筆|ˋmɑrkɚ|The marker is black.|麥克筆是黑色的。@i:marker
+crayon|蠟筆|ˋkreən|I have a blue crayon.|我有一枝藍色蠟筆。@🖍️
+pen|原子筆|pɛn|Write with a pen.|用原子筆寫。@🖊️
+ruler|尺|ˋrulɚ|Use a ruler.|用尺。@📏
+paper clip|迴紋針|ˋpepɚ klɪp|I need a paper clip.|我需要迴紋針。@📎`]});
 
 const PHOTOS={};
 const svg=(b,vb='0 0 120 100')=>`<svg class="pic" viewBox="${vb}" role="img" aria-label="圖">${b}</svg>`;
@@ -300,7 +540,7 @@ const rc=(x,y,w,h,f,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fi
 const ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#333" stroke-width="2"/>`;
 const tx=(x,y,t,s=20)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${t}</text>`;
 const COL=['#d9463b','#e08a00','#2e9e4f','#1b4fb0','#8a3fb5'];
-const emo=e=>svg(tx(60,52,e,56));
+const emo=e=>{const n=Math.max(1,[...new Intl.Segmenter().segment(e)].length);return svg(tx(60,52,e,Math.min(56,Math.floor(108/n))))};
 function clock(h,m,extra){let s=ci(60,50,44,'#fff');for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=tx(60+35*Math.sin(a),50-35*Math.cos(a),i,9)}
 const hand=(a,l,w,c)=>`<line x1="60" y1="50" x2="${60+l*Math.sin(a)}" y2="${50-l*Math.cos(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
 return svg(s+hand((h%12+m/60)*Math.PI/6,20,5,'#222')+hand(m*Math.PI/30,30,3,'#d9463b')+(extra?tx(105,14,extra,22):''))}
@@ -345,7 +585,115 @@ return svg(fig(35,62,13,k==='tall'?'#d9463b':'#ddd')+fig(85,28,13,k==='short'?'#
 if(c.startsWith('sk:')){const k=c.slice(3),arm=rc(8,36,104,30,k==='burn'?'#ff6b55':SKIN);
 return svg(arm+(k==='rash'?[[40,44],[50,56],[58,46],[66,58],[74,44],[82,54],[48,48]].map(a=>ci(a[0],a[1],3,'#d9463b')).join(''):k==='bruise'?'<ellipse cx="60" cy="51" rx="16" ry="10" fill="#6a4c9c" opacity=".8"/>':tx(98,18,'☀️',26)))}
 return null}
+// 自畫圖示（120x100）
+const R_=(x,y,w,h,f,rx=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="#333" stroke-width="2"/>`;
+const P_=(d,f='none',w=2,s='#333')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const WD='#c8965a',RD='#d9463b',BL='#4a90d9',GR='#6ab04c',YL='#ffd23f',PK='#ff9ac2',GY='#cfd3d8';
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const topw=(c)=>P_('M40 16L18 30L27 46L37 40V88H83V40L93 46L102 30L80 16Q60 30 40 16Z',c);
+const longtop=(c)=>P_('M42 14L22 24L10 72L24 76L36 44V88H84V44L96 76L110 72L98 24L78 14Q60 28 42 14Z',c);
+const legs=(c)=>P_('M38 10H82L88 92H68L60 36L52 92H32Z',c);
+const IC={
+chimney:()=>P_('M8 90L60 45L112 90Z',GY)+R_(76,22,18,46,RD)+P_('M76 37H94M76 52H94M85 22V37M80 37V52','none',1.5)+P_('M85 16Q76 8 86 3','none',3,'#999'),
+roof:()=>R_(28,58,64,34,'#eee')+P_('M10 60L60 14L110 60Z',RD,3),
+steps:()=>R_(36,44,48,14,GY)+R_(26,58,68,14,GY)+R_(16,72,88,14,GY),
+porch:()=>P_('M10 36L60 10L110 36Z',WD)+R_(20,36,7,44,'#fff')+R_(93,36,7,44,'#fff')+R_(48,44,24,36,'#7a4a21')+R_(12,80,96,10,WD),
+yard:()=>R_(4,56,112,40,GR)+R_(62,20,44,36,'#fff')+P_('M58 22L84 4L110 22Z',RD)+R_(78,34,12,22,WD)+P_('M10 56V44M20 56V44M30 56V44M40 56V44M6 48H46','none',3,WD),
+garage:()=>P_('M8 34L60 8L112 34Z',RD)+R_(16,34,88,56,'#eee')+R_(30,48,60,42,GY)+rep(4,i=>P_(`M30 ${56+i*9}H90`)),
+driveway:()=>R_(0,0,120,100,GR,0)+R_(34,2,52,30,'#eee')+P_('M42 32H78L100 98H20Z',GY),
+sidewalk:()=>R_(2,30,116,34,GY)+rep(4,i=>P_(`M${22+i*26} 30L${14+i*26} 64`))+R_(2,66,116,26,'#555')+P_('M8 79H112','none',3,'#fff'),
+stairs:()=>P_('M10 92V74H34V56H58V38H82V20H110V92Z',WD)+P_('M14 56L86 4','none',4),
+balcony:()=>R_(12,6,96,90,'#f3d9a4')+R_(46,16,28,42,'#9fd0ff')+R_(24,58,72,6,'#777')+rep(9,i=>P_(`M${28+i*8} 36V58`,'none',2.5))+P_('M24 36H96','none',4),
+doorbell:()=>R_(40,10,40,80,'#eee',8)+ci(60,55,13,RD)+P_('M88 40Q98 52 88 64M96 32Q112 52 96 72','none',3,BL),
+sink:()=>R_(10,42,100,42,GY,10)+R_(22,52,76,24,'#fff',8)+P_('M60 42V16Q78 6 84 26','none',7,'#888')+P_('M84 34V46','none',3,BL),
+stove:()=>R_(8,30,104,56,'#eee')+rep(4,i=>ci(30+(i%2)*60,44+Math.floor(i/2)*24,10,'#333')+ci(30+(i%2)*60,44+Math.floor(i/2)*24,4,RD)),
+oven:()=>R_(16,8,88,84,'#eee')+rep(3,i=>ci(36+i*24,20,5,'#555'))+R_(26,34,68,48,'#333')+ci(60,62,13,'#e08a00')+P_('M30 40H90','none',3,'#fff'),
+microwave:()=>R_(6,22,108,58,'#eee',5)+R_(14,30,68,42,'#333')+rep(9,i=>R_(89+(i%3)*7,44+Math.floor(i/3)*8,4,4,'#888',1))+R_(89,30,18,8,'#9f9',1),
+toaster:()=>R_(18,34,84,54,GY,14)+R_(34,14,22,26,WD,6)+R_(64,14,22,26,WD,6)+P_('M28 40H92','none',5)+R_(94,54,14,8,'#333'),
+fridge:()=>R_(30,4,60,92,'#e8f4ff',5)+P_('M30 38H90')+P_('M40 16V30M40 46V66','none',5),
+cupboard:()=>R_(10,14,100,72,WD)+P_('M60 14V86')+ci(52,50,3,'#fff')+ci(68,50,3,'#fff')+R_(18,22,34,56,'none')+R_(68,22,34,56,'none'),
+table:()=>R_(8,32,104,12,WD)+R_(18,44,8,46,WD)+R_(94,44,8,46,WD),
+coffeetable:()=>R_(6,54,108,14,'#a0522d')+R_(16,68,10,20,'#a0522d')+R_(94,68,10,20,'#a0522d')+R_(42,42,30,10,BL),
+plate:()=>ci(60,50,44,'#fff')+ci(60,50,28,'#e6f0ff'),
+armchair:()=>R_(34,16,52,46,BL,14)+R_(18,44,20,40,BL,9)+R_(82,44,20,40,BL,9)+R_(36,58,48,26,'#7fb3e8',5)+P_('M26 84V94M94 84V94','none',5),
+vcr:()=>R_(6,36,108,32,'#444')+R_(18,44,52,9,'#111')+ci(88,52,5,RD)+ci(102,52,5,GY),
+cassetteplayer:()=>R_(8,24,104,60,GY,8)+R_(20,34,36,24,'#333')+R_(64,34,36,24,'#333')+ci(32,46,5,'#fff')+ci(46,46,5,'#fff')+rep(5,i=>R_(24+i*15,66,11,9,'#666')),
+cdplayer:()=>R_(8,48,104,36,GY,6)+`<ellipse cx="60" cy="40" rx="38" ry="14" fill="#e6e6fa" stroke="#333" stroke-width="2"/>`+ci(60,40,5,'#fff')+tx(60,68,'CD',18),
+bookcase:()=>R_(18,4,84,92,WD)+rep(3,r=>rep(8,i=>R_(24+i*9,11+r*29,7,21,[RD,BL,GR,YL][(i+r)%4],1))+P_(`M18 ${34+r*29}H102`,'none',3)),
+fireplace:()=>R_(12,22,96,74,'#c0533a')+R_(4,14,112,10,WD)+P_('M34 96V60Q60 34 86 60V96Z','#222')+tx(60,80,'🔥',28),
+ac:()=>R_(6,22,108,38,'#fff',9)+P_('M16 46H104M16 52H104')+P_('M30 68Q24 78 32 90M60 68Q54 78 62 90M90 68Q84 78 92 90','none',3,BL),
+carpet:()=>P_('M24 28H96L112 82H8Z','#b9567a')+P_('M34 38H86L96 72H24Z',YL)+rep(10,i=>P_(`M${12+i*10.5} 82V92`)),
+floor:()=>P_('M0 0H120V46H0Z','#eee',1)+P_('M0 46H120V100H0Z',WD,3,RD)+rep(5,i=>P_(`M0 ${56+i*10}H120`,'none',1)),
+wall:()=>P_('M24 14H96V70H24Z','#f6c76b',3,RD)+P_('M0 0L24 14M120 0L96 14M0 100L24 70M120 100L96 70','none',2),
+ceiling:()=>P_('M0 0H120L96 30H24Z','#9fd0ff',3,RD)+P_('M24 30V100M96 30V100')+P_('M60 14V30','none',2)+ci(60,36,7,YL),
+dresser:()=>R_(18,16,84,72,WD)+rep(3,i=>R_(26,23+i*21,68,17,'#dbb07a')+ci(60,31+i*21,3,'#333'))+P_('M26 88V95M94 88V95','none',5),
+brush:()=>R_(52,56,60,14,BL,7)+`<ellipse cx="34" cy="56" rx="28" ry="15" fill="${BL}" stroke="#333" stroke-width="2"/>`+rep(8,i=>P_(`M${14+i*6} 42V26`,'none',3)),
+comb:()=>R_(8,32,104,16,RD,4)+rep(17,i=>R_(11+i*6,48,3,24,RD,1)),
+rug:()=>`<ellipse cx="60" cy="56" rx="52" ry="28" fill="${RD}" stroke="#333" stroke-width="2"/>`+`<ellipse cx="60" cy="56" rx="34" ry="17" fill="#fff" stroke="#333" stroke-width="2"/>`+`<ellipse cx="60" cy="56" rx="16" ry="8" fill="${RD}"/>`,
+nighttable:()=>R_(28,30,64,52,WD)+R_(36,38,48,14,'#dbb07a')+ci(60,45,3,'#333')+R_(36,58,48,18,'#7a4a21')+P_('M34 82V94M86 82V94','none',5),
+lamp:()=>P_('M36 12H84L98 48H22Z',GR)+R_(56,48,8,30,WD)+`<ellipse cx="60" cy="84" rx="26" ry="9" fill="${WD}" stroke="#333" stroke-width="2"/>`,
+light:()=>R_(0,0,120,8,GY,0)+P_('M60 8V30')+P_('M26 58Q26 30 60 30Q94 30 94 58Z',YL)+P_('M34 68L26 82M60 68V88M86 68L94 82','none',3,'#e08a00'),
+pillow:()=>P_('M14 30Q60 42 106 30Q96 52 106 74Q60 62 14 74Q24 52 14 30Z','#9fd0ff'),
+blanket:()=>P_('M8 40Q34 22 60 38T112 34V72Q86 90 60 76T8 80Z','#a88bd8')+P_('M8 52Q34 36 60 50T112 46','none',3,'#fff'),
+quilt:()=>rep(12,i=>R_(20+(i%4)*20,20+Math.floor(i/4)*20,20,20,[RD,YL,GR,BL,PK][(i*3)%5],0)),
+shelf:()=>R_(8,52,104,10,WD)+P_('M22 62V84L40 62M98 62V84L80 62',WD)+R_(30,26,9,26,RD)+R_(41,30,9,22,BL)+ci(84,42,10,GR),
+efan:()=>ci(60,40,34,'#eef6ff')+rep(3,i=>`<ellipse cx="60" cy="24" rx="10" ry="16" fill="${BL}" transform="rotate(${i*120} 60 40)"/>`)+ci(60,40,7,'#555')+R_(55,74,10,14,GY)+R_(34,86,52,10,GY,5),
+closet:()=>R_(14,4,92,92,WD)+R_(24,12,72,76,'#fff')+P_('M24 26H96')+rep(3,i=>P_(`M${38+i*22} 26V34L${28+i*22} 40V66H${48+i*22}V40L${38+i*22} 34`,[RD,BL,GR][i])),
+curtains:()=>R_(22,12,76,78,'#bfe3ff')+P_('M60 12V90M22 50H98')+P_('M14 8Q44 40 20 92H8V8Z',RD)+P_('M106 8Q76 40 100 92H112V8Z',RD)+P_('M6 8H114','none',5),
+toothpaste:()=>P_('M20 30L94 38V62L20 70Z','#fff')+R_(94,42,12,16,RD)+P_('M20 30V70','none',6)+P_('M30 50H84','none',9,BL),
+bottle:(t)=>R_(34,32,52,62,t==='膠水'?'#fff':'#8fd3f4',12)+R_(48,18,24,14,t==='膠水'?RD:'#2b7fd6')+P_('M60 18V6',t==='膠水'?RD:'#333',4)+R_(40,50,40,26,'#fff')+tx(60,63,t,14),
+bubble:()=>R_(30,34,46,60,PK,12)+R_(42,20,22,14,'#8a3fb5')+ci(88,30,13,'#e6f7ff')+ci(102,56,9,'#e6f7ff')+ci(86,70,7,'#e6f7ff')+ci(53,62,10,'#fff')+ci(62,74,7,'#fff'),
+washcloth:()=>R_(32,22,56,56,'#8fd3f4',4)+P_('M32 34H88M32 66H88','none',4,'#fff'),
+towel:()=>P_('M10 16H110','none',6,'#888')+R_(30,16,60,76,GR)+P_('M30 70H90M30 80H90','none',4,'#fff'),
+tissue:()=>R_(16,48,88,42,PK,6)+`<ellipse cx="60" cy="52" rx="26" ry="6" fill="#555"/>`+P_('M44 52L38 14L58 24L76 10L76 52Z','#fff'),
+bathmat:()=>R_(14,34,92,46,YL,10)+rep(12,i=>ci(30+(i%4)*20,45+Math.floor(i/4)*12,2,'#c77700')),
+scale:()=>R_(18,20,84,72,GY,16)+R_(40,28,40,22,'#fff')+P_('M60 46L70 34','none',3,RD)+P_('M34 66V80M86 66V80','none',8,'#777'),
+vacuum:()=>P_('M24 12Q50 8 62 66','none',7,'#555')+P_('M62 66Q88 40 96 62','none',4)+R_(70,56,40,28,RD,12)+ci(80,86,7,'#333')+ci(102,86,7,'#333')+R_(36,82,36,10,'#555'),
+pants:legs,
+vest:()=>P_('M38 12L30 40V90H90V40L82 12L60 48Z','#8b5a2b')+ci(60,62,3,YL)+ci(60,76,3,YL),
+undershirt:()=>P_('M40 10H50Q60 30 70 10H80Q76 34 90 42V92H30V42Q44 34 40 10Z','#fff'),
+pajamas:()=>`<g transform="translate(-4 4) scale(.62)">${longtop('#7fb3e8')}</g><g transform="translate(50 26) scale(.68)">${legs('#7fb3e8')}</g>`+tx(98,18,'🌙',22),
+sweatshirt:()=>longtop(GR),
+sweater:()=>longtop('#e08a00')+P_('M36 52L44 62L52 52L60 62L68 52L76 62L84 52M36 72L44 82L52 72L60 82L68 72L76 82L84 72','none',3,'#fff'),
+skirt:()=>R_(38,20,44,12,RD)+P_('M38 32H82L104 86H16Z',RD)+P_('M50 32L40 86M60 32V86M70 32L80 86'),
+tights:()=>P_('M40 8H80L76 56L90 86L76 94L62 62L60 34L56 64L48 94L34 90L44 60Z','#fff'),
+bathrobe:()=>longtop(PK)+P_('M46 16L60 52L74 16','none',4)+P_('M36 60H84','none',8,'#8a3fb5'),
+nightgown:()=>P_('M42 10Q60 24 78 10L96 28L86 40L80 32L98 94H22L40 32L34 40L24 28Z',YL)+tx(60,62,'💤',20),
+jacket:()=>longtop(GR)+P_('M60 22V88','none',3,YL)+P_('M42 66H52M68 66H78','none',4),
+raincoat:()=>P_('M44 24Q40 4 60 4Q80 4 76 24L98 36L106 70L92 74L82 48L90 96H30L38 48L28 74L14 70L22 36Z',YL)+P_('M60 26V94')+tx(104,18,'💧',20),
+overalls:()=>legs(BL)+R_(42,6,36,26,BL)+P_('M44 6L38 2M76 6L82 2','none',6,BL)+ci(48,12,3,YL)+ci(72,12,3,YL),
+zipper:()=>R_(42,6,36,88,BL)+rep(14,i=>P_(`M${56} ${12+i*5}H64`,'none',2,'#fff'))+P_('M60 44L52 70H68Z',YL),
+pocket:()=>R_(20,8,80,84,BL,0)+P_('M36 34H84V70L60 82L36 70Z','#7fb3e8',3)+P_('M40 40H80','none',2,YL),
+button:()=>ci(60,50,38,RD)+ci(60,50,28,'#ff7b6e')+ci(50,42,4,'#333')+ci(70,42,4,'#333')+ci(50,60,4,'#333')+ci(70,60,4,'#333'),
+belt:()=>R_(4,40,112,20,'#8b5a2b',3)+R_(22,34,30,32,YL,4)+R_(29,41,16,18,'#8b5a2b')+P_('M37 50H58','none',4)+ci(74,50,2.5,'#222')+ci(88,50,2.5,'#222'),
+necktie:()=>P_('M48 6H72L66 24H54Z',BL)+P_('M54 24H66L78 76L60 96L42 76Z',BL)+P_('M50 44L70 56M46 62L72 78','none',4,YL),
+mittens:()=>P_('M34 90V40Q34 12 58 12Q82 12 82 40V52Q100 38 104 52Q100 70 82 76V90Z',RD)+R_(32,76,52,16,'#fff'),
+earrings:()=>rep(2,i=>ci(36+i*48,22,8,'none')+P_(`M${36+i*48} 30V48`)+ci(36+i*48,66,17,BL)),
+bracelet:()=>`<ellipse cx="60" cy="50" rx="40" ry="28" fill="none" stroke="${YL}" stroke-width="10"/>`+rep(10,i=>ci(60+40*Math.cos(i*.628),50+28*Math.sin(i*.628),4,PK)),
+wallet:()=>R_(14,24,92,58,'#8b5a2b',8)+R_(68,42,42,24,'#a0522d',6)+ci(80,54,5,YL)+R_(24,14,50,12,GR),
+barrette:()=>`<ellipse cx="60" cy="50" rx="50" ry="14" fill="${PK}" stroke="#333" stroke-width="2"/>`+rep(5,i=>ci(28+i*16,50,4,'#fff'))+P_('M14 58Q60 78 108 58','none',4,'#888'),
+headband:()=>P_('M22 92Q10 16 60 14Q110 16 98 92','none',13,'#8a3fb5')+P_('M22 92Q10 16 60 14Q110 16 98 92','none',3,YL),
+hanky:()=>P_('M20 20H100L96 80L84 88L72 80L60 88L48 80L36 88L24 80Z','#fff')+P_('M28 30H92','none',3,BL)+tx(78,62,'❀',24),
+hall:()=>P_('M0 0L44 30H76L120 0V100L76 70H44L0 100Z','#f6e0b5')+R_(44,30,32,40,'#fff')+P_('M10 28L28 40V76L10 90Z',WD)+P_('M110 28L92 40V76L110 90Z',WD),
+desk:()=>R_(8,30,104,12,WD)+R_(16,42,8,48,WD)+R_(70,42,38,34,'#dbb07a')+P_('M82 52H96','none',4)+R_(22,20,30,10,BL),
+board:()=>R_(6,14,108,66,'#2f5d46')+P_('M20 34H72M20 48H92M20 62H60','none',3,'#fff')+R_(6,80,108,7,WD),
+lines:()=>rep(12,i=>ci(14+(i%6)*18,34+Math.floor(i/6)*34,7,i<6?RD:BL))+P_('M6 51H114','none',2,'#999'),
+chalk:()=>R_(0,0,120,100,'#2f5d46',0)+P_('M14 76Q34 40 54 62T90 52','none',4,'#fff')+`<g transform="rotate(-35 88 36)">${R_(70,28,42,14,'#fff')}</g>`,
+cassette:()=>R_(12,22,96,58,'#eee',6)+R_(24,32,72,28,YL)+ci(42,46,7,'#fff')+ci(78,46,7,'#fff')+P_('M36 80L42 66H78L84 80'),
+case:()=>R_(8,40,104,46,BL,8)+P_('M8 40L20 14H112L104 40','#7fb3e8')+rep(5,i=>P_(`M${20+i*19} 78V52L${25+i*19} 46L${30+i*19} 52V78`,YL)),
+sharpener:()=>R_(30,30,58,56,RD,8)+ci(58,54,11,'#333')+P_('M88 46H102V66','none',5)+ci(102,70,6,'#888')+P_('M6 54H30','none',9,YL)+R_(24,86,70,8,'#555'),
+eraser:()=>`<g transform="rotate(-18 60 50)">${R_(18,34,56,34,PK,6)}${R_(74,34,30,34,BL,6)}</g>`,
+marker:()=>`<g transform="rotate(-28 60 50)">${R_(16,40,68,22,'#222',5)}${R_(30,40,30,22,RD,0)}${P_('M84 43L104 51L84 59Z','#222')}</g>`};
+// 家族樹：黃框是要問的人
+IC.uniform=()=>topw('#fff')+P_('M54 24H66L63 34L68 70L60 80L52 70L57 34Z','#1f3a7a')+ci(76,44,6,YL);
+const FM={gf:[44,14],gm:[76,14],father:[24,48],mother:[50,48],uncle:[80,48],aunt:[106,48],brother:[14,84],me:[40,84],sister:[66,84],cousin:[98,84]};
+const FE={gf:'👴',gm:'👵',father:'👨',mother:'👩',uncle:'👨',aunt:'👩',brother:'👦',me:'🙋',sister:'👧',cousin:'🧒'};
+function family(k){const marks={parents:['father','mother'],gp:['gf','gm']}[k]||[k];
+return svg(P_('M44 14H76M60 14V30M37 30H93M37 30V48M93 30V38M24 48H50M80 48H106M37 48V66M14 66H66M14 66V84M40 66V84M66 66V84M93 48V70H98V84','none',1.5,'#888')+
+Object.entries(FM).map(([n,[x,y]])=>`<circle cx="${x}" cy="${y}" r="12.5" fill="${marks.includes(n)?YL:'#fff'}" stroke="${marks.includes(n)?RD:'#bbb'}" stroke-width="${marks.includes(n)?3:1}"/>`+tx(x,y+1,FE[n],16)).join('')+tx(40,98,'我',8))}
 function pic(c,L){
+if(c.startsWith('fm:'))return family(c.slice(3));
+if(c.startsWith('i:')){const [,n,arg]=c.split(':');return svg(n==='pants'?legs(arg):IC[n](arg))}
 const ex=extra(c);if(ex)return ex;
 if(L===1){const e=c.slice(2);return e==='fan'?svg('<path d="M60 88L10 40Q60-5 110 40Z" fill="#ffd23f" stroke="#333" stroke-width="2"/><path d="M60 88L28 24M60 88V14M60 88L92 24" stroke="#333"/>'+ci(60,88,6,'#c8965a')):emo(e)}
 if(L===2)return svg(`<text x="60" y="52" font-size="52" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${COL[c%5]}">${c}</text>`);
@@ -373,7 +721,7 @@ const LES=Object.entries(RAW).map(([n,[title,txt]])=>({n:+n,title,items:txt.spli
 const d={L:+n,w,zh,k,e,ez,c,id:n+':'+w};d.pic=pic(c,+n);if(+n===1)d.up=c[0];return d})}));
 const ALL=LES.flatMap(l=>l.items);
 // 意思或圖太像的詞，不放在同一題的選項裡
-const SAME=[['9:by','9:next to'],['7:round','6:circle'],['7:square','6:square'],['7:light','8:light'],['7:hard','7:heavy'],['4:summer','4:August'],['11:pretty','11:cute'],['10:head','10:face'],['10:head','10:hair'],['12:sneeze','12:blow my nose'],['12:sneeze','13:cold'],['12:smile','14:happy'],['12:laugh','14:happy'],['12:cry','14:sad'],['12:sleep','14:sleepy'],['12:yawn','14:sleepy'],['13:cold','13:runny nose'],['13:cold','13:cough'],['13:fever','14:sick'],['13:cold','14:sick']];
+const SAME=[['9:by','9:next to'],['7:round','6:circle'],['7:square','6:square'],['7:light','8:light'],['7:hard','7:heavy'],['4:summer','4:August'],['11:pretty','11:cute'],['10:head','10:face'],['10:head','10:hair'],['12:sneeze','12:blow my nose'],['12:sneeze','13:cold'],['12:smile','14:happy'],['12:laugh','14:happy'],['12:cry','14:sad'],['12:sleep','14:sleepy'],['12:yawn','14:sleepy'],['13:cold','13:runny nose'],['13:cold','13:cough'],['13:fever','14:sick'],['13:cold','14:sick'],['16:steps','16:stairs'],['16:front yard','16:garden'],['16:garden','16:flowers'],['16:porch','16:balcony'],['18:armchair','25:chair'],['19:lamp','19:light'],['19:rug','18:carpet'],['19:rug','20:bath mat'],['18:carpet','20:bath mat'],['19:blanket','19:quilt'],['24:bag','24:purse'],['24:bag','27:book bag'],['23:coat','23:jacket'],['23:coat','23:raincoat'],['23:jacket','23:raincoat'],['23:hat','23:cap'],['22:shirt','22:blouse'],['22:T-shirt','22:undershirt'],['23:boots','23:hiking boots'],['24:gloves','24:mittens'],['18:stereo','18:CD player'],['18:radio','18:cassette player'],['25:board','25:bulletin board'],['17:glass','17:cup'],['21:turn off the light','19:light']];
 const clash=(a,b)=>a.w===b.w||a.c===b.c||a.zh===b.zh||SAME.some(g=>g.includes(a.id)&&g.includes(b.id));
 const NAMES=['Ryan','Becky'],KEY='unit1-basics';
 let S={who:'Ryan',p:{}},canSave=true;
@@ -388,8 +736,9 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function btn(t,f,c){const b=el('button',c,t);b.onclick=f;return b}
 let cur=null,type,list,i,score,wrong,total;
-function head(){$('ac').parentNode.hidden=false;$('tot').textContent='⭐ '+me().stars;$('ttl').textContent=cur===null?'📚 '+S.who+' 的書屋':cur===0?'第一單元總複習':cur===-1?'第二單元總複習':`第${cur}課 ${LES[cur-1].title}`;
+function head(){$('ac').parentNode.hidden=false;$('tot').textContent='⭐ '+me().stars;$('ttl').textContent=cur===null?'📚 '+S.who+' 的書屋':cur<=0?unit(cur)[1].slice(0,6)+' 總複習':`第${cur}課 ${LES[cur-1].title}`;
 $('who').innerHTML='';$('who').append(btn(`${face(S.who)} ${S.who}（換人）`,door,'chip'))}
+if(S.open===undefined)S.open=0;
 const PKEY='unit1-photos';let PICS={};try{PICS=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){}
 const AVA={Becky:'👧',Ryan:'👦'};
 function face(n){const src=PICS[n]||PHOTOS[n];return src?`<img class="face" src="${src}" alt="${n}">`:`<span class="face">${AVA[n]}</span>`}
@@ -404,10 +753,11 @@ const f=el('input');f.type='file';f.accept='image/*';f.hidden=true;f.onchange=()
 box.append(f,btn('📷 換照片',()=>f.click(),'small'));g.append(box)});v.append(g)}
 const starsOf=s=>'⭐'.repeat(s)+'☆'.repeat(3-s);
 function home(){cur=null;head();v.innerHTML='';const m=el('div','menu');
-[[0,'Unit 1 Basics 基礎',l=>l.n<10],[-1,'Unit 2 Body 身體',l=>l.n>=10]].forEach(([rev,name,f])=>{m.append(el('h3',null,name));
-LES.filter(f).forEach(l=>{const got=Object.entries(me().best).filter(([k])=>k.startsWith(l.n+'-')).reduce((t,[,s])=>t+s,0);
-m.append(btn(`<span>${l.n}. ${l.title}</span><span>⭐${got}/${games(l.n).length*3}</span>`,()=>{cur=l.n;learn()}))});
-m.append(btn(`<span>🏆 ${name.slice(0,6)} 總複習</span><span>▶</span>`,()=>{cur=rev;menu()}))});
+UNITS.forEach(([rev,name,from,to])=>{const box=el('details','unit'),p=me();box.open=S.open===rev;
+box.append(el('summary',null,name));box.ontoggle=()=>{if(box.open){S.open=rev;save()}};
+LES.filter(l=>l.n>=from&&l.n<=to).forEach(l=>{const got=Object.entries(p.best).filter(([k])=>k.startsWith(l.n+'-')).reduce((t,[,s])=>t+s,0);
+box.append(btn(`<span>${l.n}. ${l.title}</span><span>⭐${got}/${games(l.n).length*3}</span>`,()=>{cur=l.n;learn()}))});
+box.append(btn(`<span>🏆 ${name.slice(0,6)} 總複習</span><span>▶</span>`,()=>{cur=rev;menu()}));m.append(box)});
 v.append(m,el('div','s',canSave?'星星和錯題會存在這台裝置的這個瀏覽器。':'這個瀏覽器目前無法存檔。'))}
 function bar(tab){const r=el('div','row');r.append(btn('🏠 目錄',home));if(cur>0)r.append(btn('📖 學單字',learn,tab==='l'?'on':''));r.append(btn('⭐ 練習遊戲',menu,tab==='p'?'on':''));return r}
 function learn(){head();v.innerHTML='';const g=el('div','grid');LES[cur-1].items.forEach(d=>{
@@ -416,7 +766,9 @@ const r=el('div','row');if(d.up)r.append(btn('字母🔊',()=>say(d.up+'.')));r.
 const T={pick:'🖼️ 看圖選單字',ear:'👂 聽音選圖',zh:'🀄 看中文選英文',match:'🔗 連連看',spell:'🔤 拼拼看',sent:'📝 句子填空',cas:'🔠 大寫配小寫',count:'⭐ 數星星',opp:'↔️ 找相反詞'};
 function games(n){const g=['pick','ear','zh','match','spell','sent'];if(n===1)g.push('cas');if(n===2)g.push('count');if(n===7||n===8||n===11)g.push('opp');return g}
 const OPP={7:'empty-full,round-square,cold-hot,new-old,short-long,light-heavy,big-little,soft-hard,dirty-clean,wet-dry',8:'neat-messy,sweet-sour,thick-thin,loud-quiet,dark-light,wide-narrow,high-low,fast-slow,cheap-expensive',11:'pretty-ugly,fat-thin,young-old,tall-short,curly hair-straight hair'};
-const words=()=>cur>0?LES[cur-1].items:ALL.filter(d=>cur===0?d.L<10:d.L>=10);
+const UNITS=[[0,'Unit 1 Basics 基礎',1,9],[-1,'Unit 2 Body 身體',10,14],[-2,'Unit 3 Home 居家',15,21],[-3,'Unit 4 Clothes 衣服',22,24],[-4,'Unit 5 School 學校',25,27]];
+const unit=r=>UNITS.find(u=>u[0]===r);
+const words=()=>cur>0?LES[cur-1].items:ALL.filter(d=>d.L>=unit(cur)[2]&&d.L<=unit(cur)[3]);
 const pool=()=>{let p=words();if(type==='count')p=p.filter(d=>+d.c>0&&+d.c<=20);return p};
 function menu(){head();v.innerHTML='';const m=el('div','menu'),p=me();
 (cur>0?games(cur):['pick','ear','zh','match','spell','sent']).forEach(k=>m.append(btn(`<span>${T[k]}</span><span>${starsOf(p.best[cur+'-'+k]||0)}</span>`,()=>start(k))));
